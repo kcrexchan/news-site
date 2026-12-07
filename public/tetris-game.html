@@ -1383,7 +1383,7 @@ document.addEventListener('keydown', (e) => {
   switch (e.key) {
     case 'ArrowLeft':  e.preventDefault(); movePiece(-1, 0); break;
     case 'ArrowRight': e.preventDefault(); movePiece(1, 0); break;
-    case 'ArrowDown':  e.preventDefault(); movePiece(0, 1); break;
+    case 'ArrowDown':  e.preventDefault(); if (!e.repeat) movePiece(0, 1); break;
     case 'ArrowUp':    e.preventDefault(); rotatePiece(); break;
     case ' ':          e.preventDefault(); hardDrop(); break;
     case 'p': case 'P':
@@ -1420,7 +1420,7 @@ pauseBtn.addEventListener('touchstart',
   (e) => { e.preventDefault(); togglePause(); }, { passive: false });
 
 // Touch / swipe controls
-let touchStartX, touchStartY, touchStartTime, touchRowsDropped, touchStartCol;
+let touchStartX, touchStartY, touchStartTime, touchRowsDropped, touchStartCol, touchPiece;
 
 canvas.addEventListener('touchstart', (e) => {
   e.preventDefault();
@@ -1430,12 +1430,26 @@ canvas.addEventListener('touchstart', (e) => {
   touchStartTime = Date.now();
   touchRowsDropped = 0;
   touchStartCol = current ? current.x : 0;
+  touchPiece = current;
 }, { passive: false });
 
 canvas.addEventListener('touchmove', (e) => {
   e.preventDefault();
   if (!current || gameOver || paused || clearingLines) return;
   const t = e.touches[0];
+
+  // If a new piece spawned while the finger is still down, re-anchor the
+  // drag instead of soft-dropping the fresh piece — the player must lift
+  // and touch again to drop it.
+  if (current !== touchPiece) {
+    touchPiece = current;
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+    touchStartCol = current.x;
+    touchRowsDropped = 0;
+    return;
+  }
+
   const dx = t.clientX - touchStartX;
   const dy = t.clientY - touchStartY;
 
