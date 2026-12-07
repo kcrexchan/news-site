@@ -121,5 +121,17 @@ for (let r = 0; r < 2; r++) run(`for (let c = 0; c < COLS; c++) board[ROWS-${r+1
 run('scanLines()');
 assert(run('b2b') === false, 'non-tetris clear breaks B2B chain');
 
+console.log('— lock flash —');
+run(`
+  ${EMPTY}
+  current = createPiece("O"); current.y = ROWS - 2;
+  lockFlashCells = []; lockFlashTimer = 0; clearingLines = false;
+`);
+run('lockPiece()');
+assert(run('lockFlashTimer') === 12, 'landing sets flash timer');
+assert(run('lockFlashCells.length') === 4, 'flash covers all 4 filled cells of an O piece');
+run('updateEffects()');
+assert(run('lockFlashTimer') === 11, 'flash timer decays each frame');
+
 if (failures) { console.error(`\n❌ ${failures} TETRIS TEST(S) FAILED`); process.exit(1); }
 console.log('\n✅ ALL TETRIS TESTS PASSED');

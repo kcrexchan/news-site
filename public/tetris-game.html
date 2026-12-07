@@ -507,6 +507,7 @@ function nextFromBag() {
 let board, current, nextQueue = [], holdType = null, canHold = true;
 let score, level, lines;
 let combo = -1, b2b = false, popupText = '', popupTimer = 0;
+let lockFlashCells = [], lockFlashTimer = 0;
 let gameOver, paused, running;
 let dropInterval, dropTimer;
 let particles = [], shakeIntensity = 0, shakeX = 0, shakeY = 0, screenFlash = 0;
@@ -611,6 +612,13 @@ function spawnPiece() {
 
 // ─── Lock a piece and handle the aftermath ───────────────
 function lockPiece() {
+  // Capture the locked cells for the landing flash
+  lockFlashCells = [];
+  const s = current.shape;
+  for (let r = 0; r < s.length; r++)
+    for (let c = 0; c < s[r].length; c++)
+      if (s[r][c]) lockFlashCells.push([current.y + r, current.x + c]);
+  lockFlashTimer = 12;
   merge();
   playLock();
   canHold = true;
@@ -801,6 +809,13 @@ function draw() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
 
+  // Lock flash: brief white pulse on the cells of the landed piece
+  if (lockFlashTimer > 0) {
+    ctx.fillStyle = `rgba(255,255,255,${(lockFlashTimer / 12) * 0.55})`;
+    for (const [r, c] of lockFlashCells)
+      ctx.fillRect(c * BLOCK, r * BLOCK, BLOCK, BLOCK);
+  }
+
   // Combo / Tetris popup
   if (popupTimer > 0 && popupText) {
     ctx.globalAlpha = Math.min(1, popupTimer / 25);
@@ -979,6 +994,7 @@ function tetrisFinaleBlast() {
 
 function updateEffects() {
   if (popupTimer > 0) popupTimer--;
+  if (lockFlashTimer > 0) lockFlashTimer--;
   if (screenFlash > 0) {
     screenFlash *= 0.8;
     if (screenFlash < 0.02) screenFlash = 0;
@@ -1511,6 +1527,7 @@ function startGame() {
   while (nextQueue.length < 3) nextQueue.push(nextFromBag());
   holdType = null; canHold = true;
   combo = -1; b2b = false; popupText = ''; popupTimer = 0;
+  lockFlashCells = []; lockFlashTimer = 0;
 
   // Reset any pending leaderboard name-entry from a previous game
   pendingEntry = null;
