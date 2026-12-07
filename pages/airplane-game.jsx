@@ -122,6 +122,7 @@ const ENEMY_COLORS = ['#c0552d', '#d4432e', '#a62525', '#e67e22', '#8b0000']
 // ─── Web Audio sound engine (synthesized, no audio files) ───────
 let _actx = null
 let _amaster = null
+let _aecho = null
 function _ensureAudio() {
   if (_actx) return _actx
   const AC = (typeof window !== 'undefined') && (window.AudioContext || window.webkitAudioContext)
@@ -129,7 +130,22 @@ function _ensureAudio() {
   _actx = new AC()
   _amaster = _actx.createGain()
   _amaster.gain.value = 0.35
-  _amaster.connect(_actx.destination)
+  // Glue compressor so stacked explosions/rapid fire never clip
+  const comp = _actx.createDynamicsCompressor()
+  comp.threshold.value = -18
+  comp.ratio.value = 6
+  comp.attack.value = 0.003
+  comp.release.value = 0.25
+  _amaster.connect(comp)
+  comp.connect(_actx.destination)
+  // Shared feedback-delay bus — big booms get a cinematic tail
+  _aecho = _actx.createDelay(0.5)
+  _aecho.delayTime.value = 0.16
+  const fb = _actx.createGain()
+  fb.gain.value = 0.34
+  _aecho.connect(fb)
+  fb.connect(_aecho)
+  fb.connect(_amaster)
   return _actx
 }
 function initAudio() {
@@ -141,7 +157,7 @@ function initAudio() {
 function _tone(freq, dur, opts = {}) {
   const c = _ensureAudio()
   if (!c) return
-  const { type = 'sine', vol = 0.3, delay = 0, freqEnd = null } = opts
+  const { type = 'sine', vol = 0.3, delay = 0, freqEnd = null, echo = false } = opts
   const t0 = c.currentTime + delay
   const osc = c.createOscillator()
   const g = c.createGain()
@@ -153,6 +169,7 @@ function _tone(freq, dur, opts = {}) {
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur)
   osc.connect(g)
   g.connect(_amaster)
+  if (echo && _aecho) g.connect(_aecho)
   osc.start(t0)
   osc.stop(t0 + dur + 0.02)
 }
@@ -160,7 +177,7 @@ function _tone(freq, dur, opts = {}) {
 function _noise(dur, opts = {}) {
   const c = _ensureAudio()
   if (!c) return
-  const { vol = 0.4, delay = 0, lowpass = 1200 } = opts
+  const { vol = 0.4, delay = 0, lowpass = 1200, echo = false } = opts
   const t0 = c.currentTime + delay
   const len = Math.max(1, Math.floor(c.sampleRate * dur))
   const buf = c.createBuffer(1, len, c.sampleRate)
@@ -177,23 +194,27 @@ function _noise(dur, opts = {}) {
   src.connect(filt)
   filt.connect(g)
   g.connect(_amaster)
+  if (echo && _aecho) g.connect(_aecho)
   src.start(t0)
   src.stop(t0 + dur + 0.02)
 }
 const sfx = {
-  shoot()        { _tone(880, 0.06, { type: 'square', vol: 0.06, freqEnd: 520 }) },
-  missileVolley(){ _noise(0.18, { vol: 0.3, lowpass: 2400 }); _tone(300, 0.28, { type: 'sawtooth', vol: 0.16, freqEnd: 980 }) },
-  bombBlast()    { _noise(0.6, { vol: 0.55, lowpass: 900 }); _tone(70, 0.5, { type: 'sine', vol: 0.3, freqEnd: 28 }) },
-  hitEnemy()     { _tone(300, 0.07, { type: 'triangle', vol: 0.14, freqEnd: 160 }) },
-  explosion()    { _noise(0.35, { vol: 0.45, lowpass: 1600 }); _tone(120, 0.3, { type: 'sawtooth', vol: 0.18, freqEnd: 40 }) },
-  bossExplosion(){ _noise(0.7, { vol: 0.6, lowpass: 2200 }); _tone(90, 0.6, { type: 'sawtooth', vol: 0.28, freqEnd: 30 }) },
-  playerHit()    { _tone(180, 0.16, { type: 'square', vol: 0.22, freqEnd: 70 }); _noise(0.12, { vol: 0.15, lowpass: 900 }) },
-  shieldHit()    { _tone(520, 0.12, { type: 'sine', vol: 0.18, freqEnd: 720 }) },
-  powerup()      { [523, 659, 784, 1047].forEach((f, i) => _tone(f, 0.1, { type: 'triangle', vol: 0.18, delay: i * 0.06 })) },
-  levelUp()      { [392, 523, 659, 784, 1047].forEach((f, i) => _tone(f, 0.14, { type: 'sine', vol: 0.2, delay: i * 0.08 })) },
-  bossWarn()     { [110, 98, 87].forEach((f, i) => _tone(f, 0.3, { type: 'sawtooth', vol: 0.22, delay: i * 0.22, freqEnd: f * 0.85 })) },
+  // Randomized detune so rapid-fire bursts don't sound robotic
+  shoot()        { const f = 820 + Math.random() * 140; _tone(f, 0.06, { type: 'square', vol: 0.06, freqEnd: f * 0.58 }); _noise(0.03, { vol: 0.05, lowpass: 5000 }) },
+  missileVolley(){ _noise(0.22, { vol: 0.3, lowpass: 2400, echo: true }); _tone(300, 0.28, { type: 'sawtooth', vol: 0.16, freqEnd: 980 }); _noise(0.4, { vol: 0.12, delay: 0.06, lowpass: 6000 }) },
+  bombBlast()    { _noise(0.6, { vol: 0.55, lowpass: 900, echo: true }); _tone(70, 0.5, { type: 'sine', vol: 0.3, freqEnd: 28 }); _tone(52, 0.7, { type: 'sine', vol: 0.25, freqEnd: 20 }) },
+  hitEnemy()     { const f = 260 + Math.random() * 90; _tone(f, 0.07, { type: 'triangle', vol: 0.14, freqEnd: f * 0.5 }) },
+  // Layered boom: filtered noise + mid saw + sub drop + debris crackles, with echo tail
+  explosion()    { _noise(0.35, { vol: 0.45, lowpass: 1600, echo: true }); _tone(120, 0.3, { type: 'sawtooth', vol: 0.18, freqEnd: 40 }); _tone(80, 0.4, { type: 'sine', vol: 0.22, freqEnd: 26 }); _noise(0.08, { vol: 0.2, delay: 0.1, lowpass: 4000 }); _noise(0.06, { vol: 0.14, delay: 0.22, lowpass: 3000 }) },
+  bossExplosion(){ _noise(0.7, { vol: 0.6, lowpass: 2200, echo: true }); _tone(90, 0.6, { type: 'sawtooth', vol: 0.28, freqEnd: 30 }); _tone(60, 0.9, { type: 'sine', vol: 0.3, freqEnd: 18 }); _noise(0.25, { vol: 0.35, delay: 0.18, lowpass: 5000, echo: true }); _noise(0.18, { vol: 0.25, delay: 0.4, lowpass: 3500 }) },
+  playerHit()    { _tone(180, 0.16, { type: 'square', vol: 0.22, freqEnd: 70 }); _noise(0.12, { vol: 0.15, lowpass: 900 }); _tone(96, 0.22, { type: 'sawtooth', vol: 0.1, delay: 0.04, freqEnd: 60 }) },
+  shieldHit()    { _tone(520, 0.12, { vol: 0.18, freqEnd: 720 }); _tone(780, 0.1, { type: 'sine', vol: 0.08, delay: 0.03, freqEnd: 980 }) },
+  powerup()      { [523, 659, 784, 1047].forEach((f, i) => _tone(f, 0.1, { type: 'triangle', vol: 0.18, delay: i * 0.06 })); [1568, 2093].forEach((f, i) => _tone(f, 0.09, { type: 'sine', vol: 0.07, delay: 0.26 + i * 0.07 })) },
+  levelUp()      { [392, 523, 659, 784, 1047].forEach((f, i) => _tone(f, 0.14, { type: 'sine', vol: 0.2, delay: i * 0.08 })); _tone(1568, 0.3, { type: 'triangle', vol: 0.1, delay: 0.44 }) },
+  // Alternating up/down siren — a real klaxon, not three flat notes
+  bossWarn()     { for (let i = 0; i < 6; i++) { const f = i % 2 ? 98 : 110; _tone(f, 0.3, { type: 'sawtooth', vol: 0.22, delay: i * 0.22, freqEnd: f * (i % 2 ? 1.35 : 0.8) }) } },
   gameOver()     { [440, 349, 294, 220].forEach((f, i) => _tone(f, 0.28, { type: 'triangle', vol: 0.22, delay: i * 0.18, freqEnd: f * 0.9 })) },
-  victory()      { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => _tone(f, 0.22, { type: 'sine', vol: 0.22, delay: i * 0.1 })) },
+  victory()      { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => _tone(f, 0.22, { type: 'sine', vol: 0.22, delay: i * 0.1 })); [2093, 2637].forEach((f, i) => _tone(f, 0.4, { type: 'triangle', vol: 0.1, delay: 0.62 + i * 0.12 })) },
 }
 
 // ─── Chiptune background music (looping 8-bar pattern, scheduled ahead of time) ───
@@ -2242,6 +2263,7 @@ export default function AirplaneGame() {
       // ── Boss logic ──
       if (gs.boss && gs.boss.hp > 0) {
         const boss = gs.boss
+        if (boss.hitFlash > 0) boss.hitFlash--
 
         if (boss.enterPhase) {
           boss.y += 1.5
@@ -2340,6 +2362,7 @@ export default function AirplaneGame() {
       // Update regular enemies
       for (let i = gs.enemies.length - 1; i >= 0; i--) {
         const e = gs.enemies[i]
+        if (e.hitFlash > 0) e.hitFlash--
         e.y += e.speed
         e.x += e.drift
         if (e.x < 8 || e.x > W - 8) e.drift = -e.drift
@@ -2419,6 +2442,7 @@ export default function AirplaneGame() {
           if (!e) continue
           if (Math.abs(b.x - e.x) < 16 && Math.abs(b.y - e.y) < 16) {
             e.hp -= b.damage
+            e.hitFlash = 5
             gs.bullets.splice(bi, 1)
             sparkBurst(gs, b.x, b.y, '#e0fff8', 5, 3)
             sfx.hitEnemy()
@@ -2436,6 +2460,7 @@ export default function AirplaneGame() {
             let dmg = b2.damage
             if (gs.boss.defense === 'armor') dmg = Math.max(1, Math.floor(dmg / 2))
             gs.boss.hp -= dmg
+            gs.boss.hitFlash = 5
             gs.bullets.splice(bi, 1)
 
             for (let p = 0; p < 4; p++) {
@@ -2805,6 +2830,8 @@ export default function AirplaneGame() {
           type: 'smoke',
         })
       }
+      // Bright core flash for the first frames of the blast
+      gs.particles.push({ x, y, vx: 0, vy: 0, life: 1, color: '#ffffff', size: 9, type: 'fire' })
       addRing(gs, x, y, '#ffd166', 46, 3)
       sparkBurst(gs, x, y, '#fff3d6', 8, 4)
       shakeScreen(gs, 5)
@@ -2823,6 +2850,7 @@ export default function AirplaneGame() {
           type: 'fire',
         })
       }
+      gs.particles.push({ x, y, vx: 0, vy: 0, life: 1, color: '#ffffff', size: 7, type: 'fire' })
       addRing(gs, x, y, '#ff8a65', 56, 3)
       sparkBurst(gs, x, y, '#ffe0b2', 10, 5)
       shakeScreen(gs, 7)
@@ -2982,6 +3010,13 @@ export default function AirplaneGame() {
       // Regular enemies
       for (const e of gs.enemies) {
         drawEnemyJet(ctx, e.x, e.y, e.color, e.isMini)
+        // White silhouette flash on hit
+        if (e.hitFlash > 0) {
+          ctx.save()
+          ctx.globalAlpha = e.hitFlash / 8
+          drawEnemyJet(ctx, e.x, e.y, '#ffffff', e.isMini)
+          ctx.restore()
+        }
         // HP bar for tough enemies
         if (!e.isMini && e.maxHp > 1) {
           const barW = 20
@@ -3000,6 +3035,16 @@ export default function AirplaneGame() {
         const boss = gs.boss
         if (boss.visible) {
           drawBossJet(ctx, boss, timestamp || 0)
+          // White silhouette flash on hit (temporarily swap the boss palette)
+          if (boss.hitFlash > 0) {
+            const oc = boss.color, oa = boss.accentColor
+            boss.color = boss.accentColor = '#ffffff'
+            ctx.save()
+            ctx.globalAlpha = boss.hitFlash / 8
+            drawBossJet(ctx, boss, timestamp || 0)
+            ctx.restore()
+            boss.color = oc; boss.accentColor = oa
+          }
 
           // Boss HP bar below
           const barW = 50
