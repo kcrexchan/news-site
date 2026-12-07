@@ -133,5 +133,12 @@ assert(run('lockFlashCells.length') === 4, 'flash covers all 4 filled cells of a
 run('updateEffects()');
 assert(run('lockFlashTimer') === 11, 'flash timer decays each frame');
 
+console.log('— audio toggles —');
+assert(run('musicEnabled') === true, 'music on by default');
+assert(run('sfxEnabled') === true, 'sfx on by default');
+run('sfxEnabled = false; playLock(); playHardDrop(); playLineClear(1, false); playExplosion(0.5, false); playTetrisBlast();');
+assert(run('sfxEnabled') === false, 'muted sfx calls are silent no-ops');
+run('sfxEnabled = true');
+
 if (failures) { console.error(`\n❌ ${failures} TETRIS TEST(S) FAILED`); process.exit(1); }
 console.log('\n✅ ALL TETRIS TESTS PASSED');

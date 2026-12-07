@@ -88,7 +88,7 @@ canvas#game-canvas { display:block; border-radius:4px; box-shadow:0 0 30px rgba(
   color:#fff; box-shadow:0 0 14px rgba(99,102,241,0.5);
 }
 
-#music-btn {
+#music-btn, #sfx-btn {
   position:fixed; top:10px; right:10px; z-index:20;
   width:40px; height:40px; border-radius:50%;
   border:1px solid rgba(100,100,200,0.3);
@@ -96,7 +96,8 @@ canvas#game-canvas { display:block; border-radius:4px; box-shadow:0 0 30px rgba(
   cursor:pointer; display:flex; align-items:center; justify-content:center;
   box-shadow:0 2px 10px rgba(0,0,0,0.4);
 }
-#music-btn.muted { opacity:0.5; }
+#sfx-btn { right:58px; }
+#music-btn.muted, #sfx-btn.muted { opacity:0.5; }
 
 /* ── Leaderboard ── */
 .hide { display:none !important; }
@@ -188,6 +189,7 @@ body { display:flex; flex-direction:column; height:100vh; }
     <button id="hard-drop-btn">⬇</button>
   </div>
 </div>
+<button id="sfx-btn" title="Toggle sound effects">🔊</button>
 <button id="music-btn" title="Toggle music">🎵</button>
 
 <script>
@@ -233,6 +235,7 @@ function noiseBuffer(ctx, dur) {
 
 // Explosion: filtered noise burst + sub thump. pitch 0..1 (sweep position → rising pitch L→R)
 function playExplosion(pitch, big) {
+  if (!sfxEnabled) return;
   const ctx = getAudio();
   if (!ctx) return;
   const t = ctx.currentTime;
@@ -263,6 +266,7 @@ function playExplosion(pitch, big) {
 
 // Final Tetris blast: deep sub drop + long noise wash, fired when the sweep finishes
 function playTetrisBlast() {
+  if (!sfxEnabled) return;
   const ctx = getAudio();
   if (!ctx) return;
   const t = ctx.currentTime;
@@ -290,6 +294,7 @@ function playTetrisBlast() {
 
 // Line-clear fanfare: rising arpeggio, one note per cleared line + Tetris chord
 function playLineClear(n, isTetris) {
+  if (!sfxEnabled) return;
   const ctx = getAudio();
   if (!ctx) return;
   const t = ctx.currentTime;
@@ -325,6 +330,7 @@ function playLineClear(n, isTetris) {
 
 // Small UI/game sounds
 function playHardDrop() {
+  if (!sfxEnabled) return;
   const ctx = getAudio();
   if (!ctx) return;
   const t = ctx.currentTime;
@@ -340,6 +346,7 @@ function playHardDrop() {
 }
 
 function playLock() {
+  if (!sfxEnabled) return;
   const ctx = getAudio();
   if (!ctx) return;
   const t = ctx.currentTime;
@@ -487,6 +494,19 @@ musicBtn.addEventListener('click', () => {
   updateMusicBtn();
 });
 updateMusicBtn();
+
+let sfxEnabled = localStorage.getItem('tetris-sfx') !== 'off';
+const sfxBtn = document.getElementById('sfx-btn');
+function updateSfxBtn() {
+  sfxBtn.textContent = sfxEnabled ? '🔊' : '🔇';
+  sfxBtn.classList.toggle('muted', !sfxEnabled);
+}
+sfxBtn.addEventListener('click', () => {
+  sfxEnabled = !sfxEnabled;
+  localStorage.setItem('tetris-sfx', sfxEnabled ? 'on' : 'off');
+  updateSfxBtn();
+});
+updateSfxBtn();
 
 // ─── 7-Bag Randomizer ───────────────────────────────────
 let bag = [];
