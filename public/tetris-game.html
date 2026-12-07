@@ -17,7 +17,7 @@ html,body { height:100%; overflow:hidden; background:#0a0a1a; font-family:'Segoe
   position:relative; overflow:hidden; gap:10px;
 }
 #board-wrap {
-  position:relative; flex:1; min-width:0;
+  position:relative;
   display:flex; align-items:center; justify-content:center;
 }
 .side-panel {
@@ -42,7 +42,7 @@ html,body { height:100%; overflow:hidden; background:#0a0a1a; font-family:'Segoe
 canvas#game-canvas { display:block; border-radius:4px; box-shadow:0 0 30px rgba(99,102,241,0.15); }
 
 #overlay {
-  position:absolute; inset:0; display:flex; flex-direction:column;
+  position:fixed; inset:0; display:flex; flex-direction:column;
   align-items:center; justify-content:center;
   background:rgba(5,5,18,0.92); z-index:10;
   transition: opacity 0.3s;
