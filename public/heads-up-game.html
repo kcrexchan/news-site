@@ -334,6 +334,9 @@ const CATEGORIES = {
   }
 };
 
+// Word lists shipped with duplicate entries — dedupe once so a round never repeats a word
+Object.values(CATEGORIES).forEach(c => { c.words = [...new Set(c.words)]; c.wordsZh = [...new Set(c.wordsZh)]; });
+
 // ── i18n ──
 const i18n = {
   en: {
@@ -690,6 +693,13 @@ function goToMenu() {
 function playAgain() {
   // Keep current category selections, restart the game
   timerSeconds = parseInt(timerSelect.value);
+  if (teamsMode && teams.length) {
+    // Team mode: zero every team's score and restart the rotation
+    teams.forEach(team => { team.score = 0; team.correct = 0; team.skipped = 0; team.results = []; });
+    currentTeamIdx = 0;
+    startTeamTurn();
+    return;
+  }
   showScreen('intro');
   document.getElementById('introTitle').textContent = selectedCategories.length === 1 ? selectedCategories[0] : t('mixedCats');
   document.getElementById('startBtn').style.display = 'block';
@@ -775,6 +785,7 @@ function beginRound() {
   gameWords = shuffle(pool).slice(0, Math.min(20, pool.length));
   currentIndex = 0;
   score = 0;
+  gameStartTime = Date.now(); // whole-game clock — set once; stats show total play time
   correctCount = 0;
   skippedCount = 0;
   results = [];
@@ -809,7 +820,6 @@ function showWord() {
 function startTimer() {
   stopTimer();
   timeLeft = timerSeconds;
-  gameStartTime = Date.now();
   updateTimerUI();
   timerInterval = setInterval(() => {
     timeLeft -= 0.1;
@@ -1124,7 +1134,6 @@ function startTeamTurn() {
 }
 
 // Override countdown to go to game for teams
-const origRunCountdown = runCountdown;
 runCountdown = function () {
   const cd = document.getElementById('countdown');
   cd.style.display = 'block';
@@ -1156,11 +1165,12 @@ function updateTeamScoreboard() {
   const sb = document.getElementById('teamScoreboard');
   if (teamsMode) {
     sb.style.display = 'flex';
-    sb.innerHTML = teams.map((t, i) => {
+    sb.innerHTML = teams.map((team, i) => {
       const isCurrent = i === currentTeamIdx;
-      return `<div class="team-score-pill ${isCurrent ? 'active' : ''}" style="border-color:${t.color}">
-        <span class="team-emoji">${['🔴', '🔵', '🟢', '🟠'][i % 4]}</span>
-        <span>${t.name}: <strong>${t.score}</strong></span>
+      return `<div class="team-score-chip ${isCurrent ? 'active-team' : ''}" style="border-color:${team.color}">
+        <span class="chip-dot" style="background:${team.color}"></span>
+        <span>${team.name}</span>
+        <span class="chip-score">${team.score}</span>
       </div>`;
     }).join('');
   } else {
@@ -1180,12 +1190,12 @@ function showTeamResults() {
   const sorted = [...teams].sort((a, b) => b.score - a.score);
   const medals = ['🥇', '🥈', '🥉', '4th'];
 
-  leaderboard.innerHTML = sorted.map((t, i) => {
-    return `<div class="leaderboard-row" style="border-left-color:${t.color}">
-      <span class="medal">${medals[i] || (i + 1)}</span>
-      <span class="lb-name" style="color:${t.color}">${t.name}</span>
-      <span class="lb-score">${t.score} pts</span>
-      <span class="lb-detail">${t.correct} ${t('teamCorrect')} · ${t.skipped} ${t('teamSkipped')}</span>
+  leaderboard.innerHTML = sorted.map((team, i) => {
+    return `<div class="leaderboard-row rank-${i + 1}">
+      <span class="rank-badge">${medals[i] || i + 1}</span>
+      <span class="lb-team-name" style="color:${team.color}">${team.name}</span>
+      <span class="lb-team-score">${team.score}</span>
+      <span class="lb-team-stats">${team.correct} ${t('teamCorrect')} · ${team.skipped} ${t('teamSkipped')}</span>
     </div>`;
   }).join('');
 
@@ -1193,7 +1203,6 @@ function showTeamResults() {
 }
 
 // Override endGame for teams mode
-const origEndGame = endGame;
 endGame = function () {
   isPlaying = false;
   accelEnabled = false;
@@ -1243,7 +1252,6 @@ endGame = function () {
 };
 
 // Override guessCorrect/guessWrong to update team scoreboard
-const origGuessCorrect = guessCorrect;
 guessCorrect = function () {
   if (!isPlaying) return;
   score++;
@@ -1259,7 +1267,6 @@ guessCorrect = function () {
   }, 400);
 };
 
-const origGuessWrong = guessWrong;
 guessWrong = function () {
   if (!isPlaying) return;
   skippedCount++;
