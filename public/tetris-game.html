@@ -29,13 +29,14 @@ html,body { height:100%; overflow:hidden; background:#0a0a1a; font-family:'Segoe
 }
 .side-panel .top-stat h3 { font-size:10px; letter-spacing:1px; }
 .side-panel .top-stat .val { font-size:17px; }
-.side-panel #next-canvas { width:56px; height:56px; }
+.side-panel #next-canvas { width:56px; height:147px; }
+.side-panel #hold-canvas { width:56px; height:56px; }
 @media (min-width:700px) {
   #game-area { gap:14px; }
   .side-panel { gap:16px; padding:10px 16px; }
   .side-panel .top-stat h3 { font-size:11px; letter-spacing:2px; }
   .side-panel .top-stat .val { font-size:20px; }
-  .side-panel #next-canvas { width:80px; height:80px; }
+  .side-panel #next-canvas { width:80px; height:210px; }
 }
 
 canvas#game-canvas { display:block; border-radius:4px; box-shadow:0 0 30px rgba(99,102,241,0.15); }
@@ -59,6 +60,13 @@ canvas#game-canvas { display:block; border-radius:4px; box-shadow:0 0 30px rgba(
 #overlay button:hover { transform:scale(1.06); box-shadow:0 6px 30px rgba(99,102,241,0.6); }
 
 #hard-drop-btn {
+  width:56px; height:56px; border-radius:50%; margin:14px auto 0;
+  border:2px solid rgba(100,100,200,0.3);
+  background:radial-gradient(circle,rgba(60,60,120,0.4),rgba(30,30,60,0.55));
+  color:rgba(220,220,255,0.7); font-size:20px; font-weight:700;
+  cursor:pointer; user-select:none; -webkit-user-select:none; display:none;
+}
+#hold-btn {
   width:56px; height:56px; border-radius:50%; margin:14px auto 0;
   border:2px solid rgba(100,100,200,0.3);
   background:radial-gradient(circle,rgba(60,60,120,0.4),rgba(30,30,60,0.55));
@@ -137,7 +145,7 @@ canvas#game-canvas { display:block; border-radius:4px; box-shadow:0 0 30px rgba(
 @keyframes lbPulse { 50% { opacity:0.55; } }
 
 body { display:flex; flex-direction:column; height:100vh; }
-@media (pointer:coarse) { #hard-drop-btn, #pause-btn { display:block; } }
+@media (pointer:coarse) { #hard-drop-btn, #pause-btn, #hold-btn { display:block; } }
 </style>
 </head>
 <body>
@@ -147,13 +155,15 @@ body { display:flex; flex-direction:column; height:100vh; }
     <div class="top-stat"><h3>Score</h3><div class="val" id="score">0</div></div>
     <div class="top-stat"><h3>Level</h3><div class="val" id="level">1</div></div>
     <div class="top-stat"><h3>Lines</h3><div class="val" id="lines">0</div></div>
+    <div class="top-stat"><h3>Hold</h3><canvas id="hold-canvas" width="80" height="80"></canvas></div>
     <button id="pause-btn" title="Pause / Resume">⏸</button>
+    <button id="hold-btn" title="Hold piece">⇄</button>
   </div>
   <div id="board-wrap">
     <canvas id="game-canvas"></canvas>
     <div id="overlay">
     <h1>🎮 TETRIS</h1>
-    <div class="subtitle">Arrow keys / swipe to play<br>Space to hard drop · P to pause</div>
+    <div class="subtitle">Arrow keys / swipe to play<br>Space hard drop · C hold · P pause</div>
     <div id="lb-new-badge" class="hide"></div>
     <div id="lb-input-row" class="hide">
       <input id="lb-name" type="text" maxlength="12" placeholder="YOUR NAME" autocomplete="off">
@@ -174,7 +184,7 @@ body { display:flex; flex-direction:column; height:100vh; }
   </div>
   <div class="side-panel" id="panel-right">
     <div class="top-stat"><h3>Best</h3><div class="val" id="best">0</div></div>
-    <div class="top-stat"><h3>Next</h3><canvas id="next-canvas" width="80" height="80"></canvas></div>
+    <div class="top-stat"><h3>Next</h3><canvas id="next-canvas" width="80" height="210"></canvas></div>
     <button id="hard-drop-btn">⬇</button>
   </div>
 </div>
@@ -494,8 +504,9 @@ function nextFromBag() {
 }
 
 // ─── State ───────────────────────────────────────────────
-let board, current, nextType;
+let board, current, nextQueue = [], holdType = null, canHold = true;
 let score, level, lines;
+let combo = -1, b2b = false, popupText = '', popupTimer = 0;
 let gameOver, paused, running;
 let dropInterval, dropTimer;
 let particles = [], shakeIntensity = 0, shakeX = 0, shakeY = 0, screenFlash = 0;
@@ -508,6 +519,8 @@ const canvas = document.getElementById('game-canvas');
 const ctx = canvas.getContext('2d');
 const nextCanvas = document.getElementById('next-canvas');
 const nextCtx = nextCanvas.getContext('2d');
+const holdCanvas = document.getElementById('hold-canvas');
+const holdCtx = holdCanvas.getContext('2d');
 let BLOCK = 30;
 
 // ─── Responsive layout: stats always on the sides of the board ───
@@ -574,10 +587,10 @@ function merge() {
     }
 }
 
-// ─── Spawn: always picks from nextType, generates a new one ─
+// ─── Spawn: takes the front of the 3-piece queue, refills from the bag ─
 function spawnPiece() {
-  current = createPiece(nextType);
-  nextType = nextFromBag();
+  current = createPiece(nextQueue.shift());
+  while (nextQueue.length < 3) nextQueue.push(nextFromBag());
 
   // Check if the new piece can even appear
   if (collide(current.shape, current.x, current.y)) {
@@ -600,6 +613,7 @@ function spawnPiece() {
 function lockPiece() {
   merge();
   playLock();
+  canHold = true;
   scanLines();
   if (!clearingLines) {
     // No line clear — spawn the next piece right away.
@@ -618,7 +632,7 @@ function scanLines() {
   for (let r = ROWS - 1; r >= 0; r--) {
     if (board[r].every(v => v !== 0)) filled.push(r);
   }
-  if (filled.length === 0) return;
+  if (filled.length === 0) { combo = -1; return; }
 
   const isTetris = filled.length === 4;
 
@@ -631,9 +645,17 @@ function scanLines() {
   explosionDone = new Set();
   clearTetris = isTetris;
 
-  // Scoring
+  // Scoring: base × level + combo bonus (50 × combo × level) + B2B Tetris ×1.5
   const pts = [0, 100, 300, 500, 800];
-  score += (pts[filled.length] || 0) * level;
+  combo++;
+  let gained = pts[filled.length] * level;
+  const b2bBonus = isTetris && b2b;
+  if (b2bBonus) gained = Math.floor(gained * 1.5);
+  if (combo > 0) gained += 50 * combo * level;
+  score += gained;
+  b2b = isTetris;
+  popupText = b2bBonus ? 'B2B TETRIS ×1.5' : combo > 0 ? `COMBO ×${combo}` : isTetris ? 'TETRIS!' : '';
+  if (popupText) popupTimer = 70;
   lines += filled.length;
   level = Math.floor(lines / 10) + 1;
   dropInterval = Math.max(50, 1000 - (level - 1) * 50);
@@ -779,6 +801,20 @@ function draw() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
 
+  // Combo / Tetris popup
+  if (popupTimer > 0 && popupText) {
+    ctx.globalAlpha = Math.min(1, popupTimer / 25);
+    ctx.fillStyle = '#fff';
+    ctx.font = `bold ${Math.round(BLOCK * 0.85)}px 'Segoe UI', system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(99,102,241,0.95)';
+    ctx.shadowBlur = 14;
+    ctx.fillText(popupText, canvas.width / 2, canvas.height * 0.3);
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = 1;
+  }
+
   // Pause overlay
   if (paused) {
     ctx.fillStyle = 'rgba(0,0,0,0.6)';
@@ -823,16 +859,48 @@ function draw() {
   ctx.restore();
 }
 
-function drawNext() {
-  const size = 18;
-  nextCtx.clearRect(0, 0, 80, 80);
-  if (!nextType) return;
-  const shape = SHAPES[nextType];
+function drawMini(c, type, cellOffY) {
+  if (!type) return;
+  const size = 15;
+  const shape = SHAPES[type];
   const offX = Math.floor((4 - shape[0].length) / 2);
-  const offY = Math.floor((4 - shape.length) / 2);
+  const offY = cellOffY + Math.floor((4 - shape.length) / 2);
   for (let r = 0; r < shape.length; r++)
-    for (let c = 0; c < shape[r].length; c++)
-      if (shape[r][c]) drawBlock(nextCtx, offX + c, offY + r, shape[r][c], size);
+    for (let c2 = 0; c2 < shape[r].length; c2++)
+      if (shape[r][c2]) drawBlock(c, offX + c2, offY + r, shape[r][c2], size);
+}
+function drawNext() {
+  nextCtx.clearRect(0, 0, 80, 210);
+  for (let i = 0; i < nextQueue.length; i++) drawMini(nextCtx, nextQueue[i], i * 5);
+}
+function drawHold() {
+  holdCtx.clearRect(0, 0, 80, 80);
+  drawMini(holdCtx, holdType, 1);
+}
+
+// ─── Hold piece (swap, once per drop) ─────────────────────
+function holdPiece() {
+  if (!current || gameOver || paused || clearingLines || !canHold) return;
+  const prev = current.type;
+  if (holdType) {
+    current = createPiece(holdType);
+  } else {
+    current = createPiece(nextQueue.shift());
+    while (nextQueue.length < 3) nextQueue.push(nextFromBag());
+  }
+  holdType = prev;
+  canHold = false;
+  dropTimer = 0;
+  if (collide(current.shape, current.x, current.y)) {
+    gameOver = true;
+    running = false;
+    bgmStop();
+    showOverlay('GAME OVER', `Score: ${score.toLocaleString()}  •  Level ${level}`);
+    recordScore();
+    return;
+  }
+  drawHold();
+  drawNext();
 }
 
 // ─── Effects update ──────────────────────────────────────
@@ -910,6 +978,7 @@ function tetrisFinaleBlast() {
 }
 
 function updateEffects() {
+  if (popupTimer > 0) popupTimer--;
   if (screenFlash > 0) {
     screenFlash *= 0.8;
     if (screenFlash < 0.02) screenFlash = 0;
@@ -1304,6 +1373,7 @@ document.addEventListener('keydown', (e) => {
     case 'p': case 'P':
       togglePause();
       break;
+    case 'c': case 'C': case 'Shift': holdPiece(); break;
     case 'd': case 'D': debugMode = !debugMode; break;
   }
 });
@@ -1312,6 +1382,12 @@ document.addEventListener('keydown', (e) => {
 document.getElementById('hard-drop-btn').addEventListener('click', hardDrop);
 document.getElementById('hard-drop-btn').addEventListener('touchstart',
   (e) => { e.preventDefault(); hardDrop(); }, { passive: false });
+
+// Hold button (mobile)
+const holdBtn = document.getElementById('hold-btn');
+holdBtn.addEventListener('click', holdPiece);
+holdBtn.addEventListener('touchstart',
+  (e) => { e.preventDefault(); holdPiece(); }, { passive: false });
 
 // Pause button (mobile)
 const pauseBtn = document.getElementById('pause-btn');
@@ -1431,17 +1507,19 @@ function startGame() {
   explosionDone = new Set();
   clearTetris = false;
   bag = [];
+  nextQueue = [];
+  while (nextQueue.length < 3) nextQueue.push(nextFromBag());
+  holdType = null; canHold = true;
+  combo = -1; b2b = false; popupText = ''; popupTimer = 0;
 
   // Reset any pending leaderboard name-entry from a previous game
   pendingEntry = null;
   document.getElementById('lb-new-badge').classList.add('hide');
   document.getElementById('lb-input-row').classList.add('hide');
 
-  // Pick the first next piece from a fresh bag
-  nextType = nextFromBag();
-
-  // Spawn the first active piece (uses nextType, generates a new nextType)
+  // Spawn the first active piece (takes it from the queue, refills)
   spawnPiece();
+  drawHold();
   updateUI();
 
   document.getElementById('overlay').classList.add('hidden');
