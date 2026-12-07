@@ -98,6 +98,9 @@ canvas#game-canvas { display:block; border-radius:4px; box-shadow:0 0 30px rgba(
 }
 #sfx-btn { right:58px; }
 #music-btn.muted, #sfx-btn.muted { opacity:0.5; }
+/* Inside the site wrapper the global theme toggle floats top-right —
+   drop the audio buttons below it so they don't cover each other. */
+body.embedded #music-btn, body.embedded #sfx-btn { top:70px; }
 
 /* ── Leaderboard ── */
 .hide { display:none !important; }
@@ -507,6 +510,8 @@ sfxBtn.addEventListener('click', () => {
   updateSfxBtn();
 });
 updateSfxBtn();
+
+if (window.self !== window.top) document.body.classList.add('embedded');
 
 // ─── 7-Bag Randomizer ───────────────────────────────────
 let bag = [];
