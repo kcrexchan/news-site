@@ -3,6 +3,8 @@ import Head from 'next/head'
 import { useRouter } from 'next/router'
 import data from '../data/news.json'
 
+const formatDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+
 export default function Digest() {
   const router = useRouter()
   const [expanded, setExpanded] = useState(false)
@@ -56,9 +58,14 @@ export default function Digest() {
                    onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 4px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05)'; e.currentTarget.style.borderLeftColor = 'transparent' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: 12, flexWrap: 'wrap' }}>
                   <h3 className="text-primary" style={{ fontSize: 'clamp(16px,3vw,19px)', fontWeight: 700, margin: 0 }}>{item.title}</h3>
-                  {item.source && (
-                    <span className="text-primary" style={{ padding: '4px 12px', borderRadius: 16, background: 'rgba(74,144,217,0.2)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}>{item.source}</span>
-                  )}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    {item.date && (
+                      <span style={{ fontSize: 12, color: '#8a8a8a', whiteSpace: 'nowrap' }}>{formatDate(item.date)}</span>
+                    )}
+                    {item.source && (
+                      <span className="text-primary" style={{ padding: '4px 12px', borderRadius: 16, background: 'rgba(74,144,217,0.2)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}>{item.source}</span>
+                    )}
+                  </div>
                 </div>
                 {item.description && (
                   <p className="text-secondary" style={{ fontSize: 'clamp(13px,2.5vw,15px)', lineHeight: 1.7, marginTop: 8 }}>{item.description}</p>
