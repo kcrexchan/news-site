@@ -1,33 +1,33 @@
 {
-  "summary": "Edge/on-device AI is having a busy week: OpenBMB open-sourced MiniCPM5-15B-A2.5B, a sparse MoE agent model that fits in ~3 GB of RAM, and ISTA-DASLab squeezed Qwen4-35B-A3B into 16 GB-class GPUs with GSQ-RCO GGUF quants. AitherZeal-35B v2 targets everything from RTX 5090s to browser tabs, and Flintglass shipped local Gemma 4 tool-calling builds for llama.cpp.",
+  "summary": "NVIDIA capped NeurIPS 2026 with a wave of open models on Dec 7 — Nemotron-Labs-Sigma (8B block-diffusion LM), Nemotron-Cascade (14B reasoning model that won Best Paper), and Alpamayo 2 Edge (2B robotics VLA). In automotive edge AI, Cerence and Qualcomm announced production CaLLM Edge runs on Snapdragon cockpit chips with sub-500ms time-to-first-token on the Hexagon NPU. llama.cpp also pushed a fresh pre-release (b13070) on Dec 8, and BAPCo launched CrossMark 2 with unified on-device AI benchmarking across CPU/GPU/NPU.",
   "details": [
     {
-      "title": "OpenBMB open-sources MiniCPM5-15B-A2.5B: Apache-2.0 edge-agent MoE with 524K context",
+      "title": "NVIDIA brings open models and Best Paper to NeurIPS 2026: Nemotron-Labs-Sigma, Cascade, Alpamayo 2 Edge",
       "date": "2026-12-07",
-      "description": "MiniCPM5-15B-A2.5B is a sparse MoE model (15B total, 2.5B active) built for on-device agents. Quantized 4-bit GGUF runs offline in roughly 3 GB of RAM at ~30-52 tokens/s on consumer devices including an iPhone 18 Pro Max, with a 524,288-token context and day-one support in vLLM, SGLang, and llama.cpp. It ranks first on the AA-Index among models under 20B.",
-      "url": "https://www.findgoodai.com/ai-outpost/openbmb-minicpm5-15b-a25b-edge-moe-20261207/",
-      "source": "FindGoodAI"
+      "description": "NVIDIA released several open models at NeurIPS 2026 in Sydney. Nemotron-Labs-Sigma is an 8B block-diffusion language model that generates 16+ tokens per pass for faster agentic loops, while Nemotron-Cascade (14B) won Best Paper for cascaded domain-by-domain training that outperforms its DeepSeek-R1-0528 teacher on coding. Alpamayo 2 Edge is a 2B vision-language-action model for robotics that tops INSIGHT-Bench, VSI-Bench and VLNVerse — weights on Hugging Face.",
+      "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+      "source": "NVIDIA Blog"
     },
     {
-      "title": "ISTA-DASLab ships GSQ-RCO GGUF quants: 35B Qwen4 MoE runs on 16 GB",
-      "date": "2026-12-06",
-      "description": "Four GGUF quantizations of Qwen4-35B-A3B at 2.75-3.50 bits per weight assign each tensor its own quant level via gradient-based search. The IQ3_XXS build keeps 99.6% of the base model's benchmark average at 14.03 GB on GPU, fitting the 35B sparse MoE with 1M context on 16 GB-class devices via llama.cpp.",
-      "url": "https://earlysignal.news/s/model-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
-      "source": "Early Signal"
+      "title": "Cerence AI and Qualcomm bring production-grade generative AI to car cockpits",
+      "date": "2026-12-08",
+      "description": "Cerence's CaLLM Edge small language models now run on Qualcomm Snapdragon Digital Chassis SoCs with the Hexagon NPU as the AI engine. Joint fine-tuning and quantization cut time-to-first-token from 800ms to under 500ms and lifted throughput from under 5 to over 18 tokens/sec — production automotive programs are already shipping.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/cerence-ai-advances-production-grade-130000763.html",
+      "source": "Yahoo Finance / GlobeNewswire"
     },
     {
-      "title": "AitherZeal-35B v2 and AitherBits-4B land on one open model family, from 1M-token workstations to browser tabs",
-      "date": "2026-12-06",
-      "description": "Aitherium released AitherZeal-35B v2 (256 experts, 1.75-bit PTQ1_0, 8.81 GiB of GPU weights, ~159-192 tok/s on an RTX 5090) plus a 128-expert laptop variant running in 5.49 GiB, and AitherBits-4B v2 which streams from Cloudflare R2 into a WebGPU browser tab at 2.39 GiB. Ships with a custom C/CUDA and WebGPU runtime, zero PyTorch or llama.cpp at runtime.",
-      "url": "https://blog.aitherium.com/blog/aitherzeal-35b-v2-and-aitherbits-4b-capstone-release",
-      "source": "Aitherium Blog"
+      "title": "llama.cpp ships fresh pre-release b13070",
+      "date": "2026-12-08",
+      "description": "The evergreen llama.cpp line rolled out pre-release b13070 on Dec 8, headlined by a llama-server fix that clears the prompt of slots aborted by a failed decode (PR #33777). Binaries cover CUDA 12/13, ROCm 10, Vulkan, OpenVINO, Apple Silicon and more.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13070",
+      "source": "GitHub / ggml-org"
     },
     {
-      "title": "Flintglass releases two local builds of its Gemma 4 tool-calling model, PrismAgent",
-      "date": "2026-12-06",
-      "description": "Flintglass shipped 4-bit (18.7 GB) and 5-bit (21.8 GB) GGUF builds of its Gemma 4 tool-calling model PrismAgent, loadable in llama.cpp and aimed at 24-32 GB GPU/unified-memory systems. The publisher reports 79.15% average across four tool-use suites for the full-precision model, though the compressed builds are not separately benchmarked.",
-      "url": "https://guthlabs.ai/news/story/flintglass-gemma-4-31b-prismagent-local-tool-calling-2026-12-06",
-      "source": "Guth Labs News"
+      "title": "BAPCo launches CrossMark 2 with unified on-device AI benchmarking",
+      "date": "2026-12-07",
+      "description": "BAPCo released CrossMark 2, a cross-architecture benchmark spanning Windows 11 (x64/Arm) and macOS (Apple Silicon) that measures real-world productivity, creativity and local AI performance — including on-device AI across CPU, GPU and NPU workloads.",
+      "url": "https://www.morningstar.com/news/business-wire/20261207146826/bapco-launches-crossmark-2-delivering-unified-cross-architecture-benchmarking-across-windows-11-x64arm-and-macos-apple-silicon",
+      "source": "Business Wire / Morningstar"
     }
   ]
 }
