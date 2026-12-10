@@ -1,33 +1,26 @@
 {
-  "summary": "NVIDIA capped NeurIPS 2026 with a wave of open models on Dec 7 — Nemotron-Labs-Sigma (8B block-diffusion LM), Nemotron-Cascade (14B reasoning model that won Best Paper), and Alpamayo 2 Edge (2B robotics VLA). In automotive edge AI, Cerence and Qualcomm announced production CaLLM Edge runs on Snapdragon cockpit chips with sub-500ms time-to-first-token on the Hexagon NPU. llama.cpp also pushed a fresh pre-release (b13070) on Dec 8, and BAPCo launched CrossMark 2 with unified on-device AI benchmarking across CPU/GPU/NPU.",
+  "summary": "Local AI toolchains moved fast this week: llama.cpp shipped pre-release b13146 today with an MoE cache-in-graph optimization, and LM Studio 0.4.31 landed Qwen4-focused GPU offload improvements plus an MLX tool-use fix. Meanwhile fresh RTX 4090 benchmarks show Alibaba's Qwen4-35B-A3B hitting 158-178 tok/s in llama.cpp, while Ollama's out-of-the-box defaults cripple it to 21 tok/s.",
   "details": [
     {
-      "title": "NVIDIA brings open models and Best Paper to NeurIPS 2026: Nemotron-Labs-Sigma, Cascade, Alpamayo 2 Edge",
-      "date": "2026-12-07",
-      "description": "NVIDIA released several open models at NeurIPS 2026 in Sydney. Nemotron-Labs-Sigma is an 8B block-diffusion language model that generates 16+ tokens per pass for faster agentic loops, while Nemotron-Cascade (14B) won Best Paper for cascaded domain-by-domain training that outperforms its DeepSeek-R1-0528 teacher on coding. Alpamayo 2 Edge is a 2B vision-language-action model for robotics that tops INSIGHT-Bench, VSI-Bench and VLNVerse — weights on Hugging Face.",
-      "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
-      "source": "NVIDIA Blog"
-    },
-    {
-      "title": "Cerence AI and Qualcomm bring production-grade generative AI to car cockpits",
-      "date": "2026-12-08",
-      "description": "Cerence's CaLLM Edge small language models now run on Qualcomm Snapdragon Digital Chassis SoCs with the Hexagon NPU as the AI engine. Joint fine-tuning and quantization cut time-to-first-token from 800ms to under 500ms and lifted throughput from under 5 to over 18 tokens/sec — production automotive programs are already shipping.",
-      "url": "https://finance.yahoo.com/technology/ai/articles/cerence-ai-advances-production-grade-130000763.html",
-      "source": "Yahoo Finance / GlobeNewswire"
-    },
-    {
-      "title": "llama.cpp ships fresh pre-release b13070",
-      "date": "2026-12-08",
-      "description": "The evergreen llama.cpp line rolled out pre-release b13070 on Dec 8, headlined by a llama-server fix that clears the prompt of slots aborted by a failed decode (PR #33777). Binaries cover CUDA 12/13, ROCm 10, Vulkan, OpenVINO, Apple Silicon and more.",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13070",
+      "title": "llama.cpp ships pre-release b13146 with MoE cache-in-graph optimization",
+      "date": "2026-12-10",
+      "description": "The evergreen llama.cpp line pushed pre-release b13146 on Dec 10, headlined by a moe-cache change that looks up and fills the cache within the compute graph (PR #33963) — a win for Mixture-of-Experts models like Qwen4. Prebuilt binaries cover CUDA 12/13, Vulkan, OpenVINO, SYCL, ROCm 10 and Apple Silicon.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13146",
       "source": "GitHub / ggml-org"
     },
     {
-      "title": "BAPCo launches CrossMark 2 with unified on-device AI benchmarking",
-      "date": "2026-12-07",
-      "description": "BAPCo released CrossMark 2, a cross-architecture benchmark spanning Windows 11 (x64/Arm) and macOS (Apple Silicon) that measures real-world productivity, creativity and local AI performance — including on-device AI across CPU, GPU and NPU workloads.",
-      "url": "https://www.morningstar.com/news/business-wire/20261207146826/bapco-launches-crossmark-2-delivering-unified-cross-architecture-benchmarking-across-windows-11-x64arm-and-macos-apple-silicon",
-      "source": "Business Wire / Morningstar"
+      "title": "LM Studio 0.4.31 tunes Qwen4 support: better GPU offload, MLX tool-use fix",
+      "date": "2026-12-09",
+      "description": "LM Studio's Dec 9 release improves default GPU offload for GGUF models with lazy-read tables — including Qwen4-35B-A3B — fixes model-defined reasoning settings being overridden by engine defaults, and repairs Qwen4 tool use on Mac via MLX. It also plugs a scroll-area animation-frame leak that gradually slowed the app.",
+      "url": "https://lmstudio.ai/changelog/lmstudio/lmstudio-v0.4.31",
+      "source": "LM Studio Changelog"
+    },
+    {
+      "title": "Qwen4-35B-A3B on one RTX 4090: 178 tok/s in llama.cpp, but Ollama's defaults say 21",
+      "date": "2026-12-08",
+      "description": "Fresh benchmarks measure Alibaba's Qwen4-35B-A3B (35B MoE, 3B active, 1M-token context, Apache 2.0) on a single RTX 4090: 158 tok/s in llama.cpp and 178 with one MTP draft token. Ollama out of the box drops to 21 tok/s because default context and draft settings spill the model's 20B n-gram table into system RAM — both fixable with one-line config changes.",
+      "url": "https://computingforgeeks.com/run-qwen4-35b-a3b-locally/",
+      "source": "ComputingForGeeks"
     }
   ]
 }
