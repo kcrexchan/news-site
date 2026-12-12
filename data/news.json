@@ -1,26 +1,33 @@
 {
-  "summary": "Local AI toolchains moved fast this week: llama.cpp shipped pre-release b13146 today with an MoE cache-in-graph optimization, and LM Studio 0.4.31 landed Qwen4-focused GPU offload improvements plus an MLX tool-use fix. Meanwhile fresh RTX 4090 benchmarks show Alibaba's Qwen4-35B-A3B hitting 158-178 tok/s in llama.cpp, while Ollama's out-of-the-box defaults cripple it to 21 tok/s.",
+  "summary": "Cloudflare released Clef 2, a second-generation open-weight multimodal decision model built on a Qwen4 MoE backbone, now on Workers AI. On the toolchain side, llama.cpp shipped pre-release b13171 with Vulkan Lightning Indexer support on non-fp16 devices, and Ollama's 0.40.22 release candidates tighten MLX disk-cache management and fix /v1/responses tool-call handling. Meanwhile The Information reports open-source AI adoption is surging while safety efforts lag far behind.",
   "details": [
     {
-      "title": "llama.cpp ships pre-release b13146 with MoE cache-in-graph optimization",
-      "date": "2026-12-10",
-      "description": "The evergreen llama.cpp line pushed pre-release b13146 on Dec 10, headlined by a moe-cache change that looks up and fills the cache within the compute graph (PR #33963) — a win for Mixture-of-Experts models like Qwen4. Prebuilt binaries cover CUDA 12/13, Vulkan, OpenVINO, SYCL, ROCm 10 and Apple Silicon.",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13146",
+      "title": "Cloudflare releases Clef 2, its open-weight decision model, on Workers AI",
+      "date": "2026-12-11",
+      "description": "Clef 2 is the second generation of Cloudflare's open-weight decision models, built on a Qwen4 mixture-of-experts backbone. It reads text, JSON and up to 32 images per request, beats Clef on classification, reasoning and tool-calling benchmarks, runs up to 2.7x faster on long inputs, and keeps the same $0.24-per-million-input-token pricing.",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+      "source": "Cloudflare Developers Changelog"
+    },
+    {
+      "title": "llama.cpp pre-release b13171 brings Vulkan Lightning Indexer to non-fp16 devices",
+      "date": "2026-12-11",
+      "description": "The December 11 pre-release centers on Vulkan LIGHTNING_INDEXER support for devices without fp16, with exact shared-memory sizing and shader tweaks that avoid a 2-3x kernel slowdown seen on RADV (Radeon 890M, RX 580). Prebuilt binaries cover CUDA 12/13, Vulkan, OpenVINO, SYCL, ROCm and Apple Silicon.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
       "source": "GitHub / ggml-org"
     },
     {
-      "title": "LM Studio 0.4.31 tunes Qwen4 support: better GPU offload, MLX tool-use fix",
-      "date": "2026-12-09",
-      "description": "LM Studio's Dec 9 release improves default GPU offload for GGUF models with lazy-read tables — including Qwen4-35B-A3B — fixes model-defined reasoning settings being overridden by engine defaults, and repairs Qwen4 tool use on Mac via MLX. It also plugs a scroll-area animation-frame leak that gradually slowed the app.",
-      "url": "https://lmstudio.ai/changelog/lmstudio/lmstudio-v0.4.31",
-      "source": "LM Studio Changelog"
+      "title": "Ollama 0.40.22 release candidates tame MLX disk caches and fix tool-call responses",
+      "date": "2026-12-10",
+      "description": "Ollama's v0.40.22-rc2 expires unused MLX disk checkpoints after 24 hours by default (new OLLAMA_KV_CACHE_DISK_TTL, plus a clarified OLLAMA_KV_CACHE_DISK_SIZE), while rc1 fixes /v1/responses dropping assistant text around tool calls, aligning streamed and non-streamed output.",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc2",
+      "source": "GitHub / ollama"
     },
     {
-      "title": "Qwen4-35B-A3B on one RTX 4090: 178 tok/s in llama.cpp, but Ollama's defaults say 21",
-      "date": "2026-12-08",
-      "description": "Fresh benchmarks measure Alibaba's Qwen4-35B-A3B (35B MoE, 3B active, 1M-token context, Apache 2.0) on a single RTX 4090: 158 tok/s in llama.cpp and 178 with one MTP draft token. Ollama out of the box drops to 21 tok/s because default context and draft settings spill the model's 20B n-gram table into system RAM — both fixable with one-line config changes.",
-      "url": "https://computingforgeeks.com/run-qwen4-35b-a3b-locally/",
-      "source": "ComputingForGeeks"
+      "title": "The Information: open-source AI is gaining ground fast, safety efforts are far behind",
+      "date": "2026-12-11",
+      "description": "A December 11 report by Rocket Drew finds U.S. businesses increasingly adopting open-source AI — 138 open models tracked — but developers of those models still don't know how to stop adversaries from weaponizing them for cyberattacks, and safety work is in its early stages.",
+      "url": "https://www.theinformation.com/articles/open-source-ai-quickly-gaining-ground-safety-efforts-far-behind",
+      "source": "The Information"
     }
   ]
 }
