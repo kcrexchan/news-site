@@ -1,33 +1,33 @@
 {
-  "summary": "Cloudflare released Clef 2, a second-generation open-weight multimodal decision model built on a Qwen4 MoE backbone, now on Workers AI. On the toolchain side, llama.cpp shipped pre-release b13171 with Vulkan Lightning Indexer support on non-fp16 devices, and Ollama's 0.40.22 release candidates tighten MLX disk-cache management and fix /v1/responses tool-call handling. Meanwhile The Information reports open-source AI adoption is surging while safety efforts lag far behind.",
+  "summary": "Ollama v0.40.22 lands with disk-backed conversation paging and local DeepSeek V4.1 Flash support on big Apple Silicon machines, while llama.cpp ships pre-release b13171 with Vulkan lightning-indexer fixes for non-fp16 GPUs. On the hardware front, Xiaomi is reportedly first in line for Qualcomm's dedicated 'Firewheel' AI coprocessor, and OpenAI has pushed the Jony Ive device reveal to 2027.",
   "details": [
     {
-      "title": "Cloudflare releases Clef 2, its open-weight decision model, on Workers AI",
+      "title": "Ollama v0.40.22: disk-backed chat paging and DeepSeek V4.1 Flash on Apple hardware",
       "date": "2026-12-11",
-      "description": "Clef 2 is the second generation of Cloudflare's open-weight decision models, built on a Qwen4 mixture-of-experts backbone. It reads text, JSON and up to 32 images per request, beats Clef on classification, reasoning and tool-calling benchmarks, runs up to 2.7x faster on long inputs, and keeps the same $0.24-per-million-input-token pricing.",
-      "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
-      "source": "Cloudflare Developers Changelog"
+      "description": "The MLX runtime now pages inactive conversations to disk and restores them from checkpoints, so long chats survive model swaps and restarts. DeepSeek's multimodal MoE model deepseek-v4.1-flash (1M-token context) can now run locally on Apple hardware — a 512GB Mac Studio is recommended. Also brings Inkling 2 Mini speedups, stop-sequence support on MLX, and Qwen4 thinking-level controls.",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
+      "source": "GitHub / Ollama"
     },
     {
-      "title": "llama.cpp pre-release b13171 brings Vulkan Lightning Indexer to non-fp16 devices",
+      "title": "llama.cpp b13171: Vulkan lightning-indexer support without fp16",
       "date": "2026-12-11",
-      "description": "The December 11 pre-release centers on Vulkan LIGHTNING_INDEXER support for devices without fp16, with exact shared-memory sizing and shader tweaks that avoid a 2-3x kernel slowdown seen on RADV (Radeon 890M, RX 580). Prebuilt binaries cover CUDA 12/13, Vulkan, OpenVINO, SYCL, ROCm and Apple Silicon.",
+      "description": "The December 11 pre-release adds Vulkan LIGHTNING_INDEXER support on devices without fp16, with exact shared-memory sizing and shader reworks that avoid a 2-3x kernel slowdown on RADV (Radeon 890M, RX 580). Standard rolling release with updated CUDA, Vulkan, OpenVINO, SYCL and ROCm binaries across Windows and Linux.",
       "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
-      "source": "GitHub / ggml-org"
+      "source": "GitHub / llama.cpp"
     },
     {
-      "title": "Ollama 0.40.22 release candidates tame MLX disk caches and fix tool-call responses",
-      "date": "2026-12-10",
-      "description": "Ollama's v0.40.22-rc2 expires unused MLX disk checkpoints after 24 hours by default (new OLLAMA_KV_CACHE_DISK_TTL, plus a clarified OLLAMA_KV_CACHE_DISK_SIZE), while rc1 fixes /v1/responses dropping assistant text around tool calls, aligning streamed and non-streamed output.",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc2",
-      "source": "GitHub / ollama"
-    },
-    {
-      "title": "The Information: open-source AI is gaining ground fast, safety efforts are far behind",
+      "title": "Xiaomi reportedly first with Qualcomm's dedicated 'Firewheel' AI coprocessor",
       "date": "2026-12-11",
-      "description": "A December 11 report by Rocket Drew finds U.S. businesses increasingly adopting open-source AI — 138 open models tracked — but developers of those models still don't know how to stop adversaries from weaponizing them for cyberattacks, and safety work is in its early stages.",
-      "url": "https://www.theinformation.com/articles/open-source-ai-quickly-gaining-ground-safety-efforts-far-behind",
-      "source": "The Information"
+      "description": "Notebookcheck reports Xiaomi is building a phone pairing Qualcomm's upcoming dedicated AI coprocessor (codenamed Firewheel, with its own high-speed memory) with the Snapdragon 8 Elite Extreme Gen 6, aimed at heavier on-device AI workloads. Qualcomm plans to unveil the chip at MWC in March 2027, and a global version of the phone is reportedly in development.",
+      "url": "https://www.androidauthority.com/xiaomi-qualcomm-dedicated-ai-chip-3745813/",
+      "source": "Android Authority"
+    },
+    {
+      "title": "OpenAI delays Jony Ive hardware reveal to 2027",
+      "date": "2026-12-11",
+      "description": "Fortune reports OpenAI will not show its consumer AI hardware device until 2027, abandoning the planned 2026 first look. CEO Sam Altman says leaks 'could start to happen' as the device, developed with former Apple designer Jony Ive, moves closer to launch.",
+      "url": "https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/",
+      "source": "Fortune"
     }
   ]
 }
