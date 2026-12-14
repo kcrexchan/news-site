@@ -1,33 +1,33 @@
 {
-  "summary": "Ollama v0.40.22 lands with disk-backed conversation paging and local DeepSeek V4.1 Flash support on big Apple Silicon machines, while llama.cpp ships pre-release b13171 with Vulkan lightning-indexer fixes for non-fp16 GPUs. On the hardware front, Xiaomi is reportedly first in line for Qualcomm's dedicated 'Firewheel' AI coprocessor, and OpenAI has pushed the Jony Ive device reveal to 2027.",
+  "summary": "llama.cpp shipped three builds today (b13263-b13265) with on-demand Vulkan shader compilation and Hexagon HVX optimizations for on-device inference. RWKV published four open RWKV-7 G1n checkpoints from 1.5B to 13.3B under Apache 2.0, MLX-Serve v26.12.3 scales Apple Silicon serving to 64 simultaneous chats, and Hermes Agent v1.0.3 lands as a stable release rolling up ~372 pull requests.",
   "details": [
     {
-      "title": "Ollama v0.40.22: disk-backed chat paging and DeepSeek V4.1 Flash on Apple hardware",
-      "date": "2026-12-11",
-      "description": "The MLX runtime now pages inactive conversations to disk and restores them from checkpoints, so long chats survive model swaps and restarts. DeepSeek's multimodal MoE model deepseek-v4.1-flash (1M-token context) can now run locally on Apple hardware — a 512GB Mac Studio is recommended. Also brings Inkling 2 Mini speedups, stop-sequence support on MLX, and Qwen4 thinking-level controls.",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
-      "source": "GitHub / Ollama"
-    },
-    {
-      "title": "llama.cpp b13171: Vulkan lightning-indexer support without fp16",
-      "date": "2026-12-11",
-      "description": "The December 11 pre-release adds Vulkan LIGHTNING_INDEXER support on devices without fp16, with exact shared-memory sizing and shader reworks that avoid a 2-3x kernel slowdown on RADV (Radeon 890M, RX 580). Standard rolling release with updated CUDA, Vulkan, OpenVINO, SYCL and ROCm binaries across Windows and Linux.",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
+      "title": "llama.cpp b13263-b13265: on-demand Vulkan shaders and Hexagon HVX speedups",
+      "date": "2026-12-14",
+      "description": "Today's three rolling releases embed GLSL sources and compile each Vulkan shader variant on first use via a pinned Shaderc, caching SPIR-V across pipelines and devices. b13264 adds native INT8 vrmpy and packed-DMA kernels for Qualcomm Hexagon HVX (flash attention and matmul), while b13263 disables the buggy integer dot product on Turnip Adreno 6xx that broke every q8_1 matmul path.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13265",
       "source": "GitHub / llama.cpp"
     },
     {
-      "title": "Xiaomi reportedly first with Qualcomm's dedicated 'Firewheel' AI coprocessor",
-      "date": "2026-12-11",
-      "description": "Notebookcheck reports Xiaomi is building a phone pairing Qualcomm's upcoming dedicated AI coprocessor (codenamed Firewheel, with its own high-speed memory) with the Snapdragon 8 Elite Extreme Gen 6, aimed at heavier on-device AI workloads. Qualcomm plans to unveil the chip at MWC in March 2027, and a global version of the phone is reportedly in development.",
-      "url": "https://www.androidauthority.com/xiaomi-qualcomm-dedicated-ai-chip-3745813/",
-      "source": "Android Authority"
+      "title": "RWKV publishes four open RWKV-7 G1n checkpoints, 1.5B to 13.3B",
+      "date": "2026-12-12",
+      "description": "The RWKV community released RWKV7-G1n checkpoints in 1.5B, 2.9B, 7.2B and 13.3B sizes on Hugging Face under Apache 2.0 (license verified on the model cards), with native Transformers safetensors and a configured 65,536-token context. The current runtime still wants Linux, a CUDA GPU and pinned custom packages rather than stock Transformers, so independent local testing will decide how these hold up.",
+      "url": "https://huggingface.co/RWKV/RWKV7-G1n-13.3B-20261212",
+      "source": "Hugging Face / RWKV"
     },
     {
-      "title": "OpenAI delays Jony Ive hardware reveal to 2027",
-      "date": "2026-12-11",
-      "description": "Fortune reports OpenAI will not show its consumer AI hardware device until 2027, abandoning the planned 2026 first look. CEO Sam Altman says leaks 'could start to happen' as the device, developed with former Apple designer Jony Ive, moves closer to launch.",
-      "url": "https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/",
-      "source": "Fortune"
+      "title": "MLX-Serve v26.12.3 scales Apple Silicon serving to 64 concurrent chats",
+      "date": "2026-12-13",
+      "description": "The new release supports up to 64 simultaneous requests and 64 saved chat prefixes on memory-rich Apple Silicon machines. Developers reported a peak of 2,371 tokens/second across 64 chats on a 256GB M5 Ultra running Qwen4-35B-A3B oQ4e — a project benchmark, not an independent guarantee — and smaller Macs will show how it behaves under mixed real-world load.",
+      "url": "https://github.com/ddalcu/mlx-serve/releases/tag/v26.12.3",
+      "source": "GitHub / mlx-serve"
+    },
+    {
+      "title": "Hermes Agent v1.0.3 stable release rolls up ~372 merged pull requests",
+      "date": "2026-12-12",
+      "description": "Nous Research shipped Hermes Agent v1.0.3 as a stable patch across desktop apps, the CLI, Docker, the Microsoft Store and Hermes Cloud, bundling roughly 372 merged PRs since v1.0.2 with fully curated feature notes planned for v1.1.0. Canary builds followed on December 13 and 14; users should review release assets before upgrading.",
+      "url": "https://github.com/nousresearch/hermes-agent/releases/tag/v1.0.3",
+      "source": "GitHub / Nous Research"
     }
   ]
 }
