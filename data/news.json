@@ -1,26 +1,33 @@
 {
-  "summary": "DeepSeek dropped V4.1-Flash-1214 on 14 December with MIT weights, 1M context and a big jump in agentic benchmarks — Unsloth's Dynamic GGUF quants can run it locally on 64GB of RAM+VRAM. Under the hood, llama.cpp shipped b13331 today and Ollama's v0.40.23-rc0 pre-release bundles llama.cpp b13269 plus new Qwen4 Metal kernels.",
+  "summary": "Busy 48 hours for open weights: DeepSeek shipped V4.1-Flash-1214 under MIT with a 1M-token context and parallel tool-calling for computer-use agents, while Alibaba previewed Qwen3.8-Flash-Next, an open-weight taste of the Qwen4 architecture. NVIDIA also released Nemotron 3.5 Decision, a small 8.49B open model purpose-built for agent decision-making, and Alibaba's Qwen-Image-2.1 topped LMArena's open rankings.",
   "details": [
     {
-      "title": "DeepSeek releases V4.1-Flash-1214 open weights (MIT, 1M context)",
+      "title": "DeepSeek releases open-weight V4.1-Flash-1214 with computer use and parallel tool calls",
       "date": "2026-12-14",
-      "description": "DeepSeek switched its web app, mobile app and API to V4.1-Flash-1214, a 552B+196B-Engram MoE with 1M-token context and image input. Terminal-Bench 4.1 jumped from 39.2 to 61.1 and OSWorld V2.1 from 74.9 to 83.3 versus the October checkpoint. Weights are MIT-licensed on Hugging Face, and Unsloth's Dynamic GGUF quants target 64GB of RAM+VRAM via Engram SSD streaming and MoE offloading in llama.cpp.",
-      "url": "https://unsloth.ai/docs/models/deepseek-v4.1-flash",
-      "source": "Unsloth Docs"
+      "description": "DeepSeek published DeepSeek-V4.1-Flash-1214 as open weights under the MIT license, adding autonomous desktop computer use, screen reading and parallel tool execution. It carries a 1M-token context window, scores 83.3 on OSWorld V2.1, and tops the Blackbox Arena hacking leaderboard at the lowest cost per solution. At 500GB+ the weights are datacenter-class, but Cloudflare already serves it on Workers AI.",
+      "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-adds-computer-use-and-parallel-tool-calls/",
+      "source": "MarkTechPost"
     },
     {
-      "title": "llama.cpp b13331 pre-release lands",
+      "title": "Qwen3.8-Flash-Next: open-weight preview of the Qwen4 architecture",
       "date": "2026-12-15",
-      "description": "llama.cpp pushed build b13331, headlined by a leaner RPC SUPPORTS_OP command that avoids serialising whole dependency graphs when checking backend op support, bumping RPC protocol to v12. Binaries for CUDA, Vulkan, SYCL, ROCm and more are already up.",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13331",
-      "source": "GitHub - ggml-org/llama.cpp"
+      "description": "Alibaba listed Qwen3.8-Flash-Next on OpenRouter as an experimental open-weight preview of the Qwen4 architecture — a reported ~180B-parameter sparse MoE with hybrid attention, native 262K context, and text, image and video input. Pricing lands at $0.15/$0.50 per million tokens; no tool calling yet.",
+      "url": "https://aiholics.com/qwen3-8-flash-next-openrouter-qwen4-preview/",
+      "source": "AIholics"
     },
     {
-      "title": "Ollama v0.40.23-rc0: llama.cpp b13269 + Qwen4 Metal kernels",
+      "title": "NVIDIA ships Nemotron 3.5 Decision, an 8.49B open model for AI agent decisions",
       "date": "2026-12-14",
-      "description": "Ollama's v0.40.23 pre-release bumps the vendored llama.cpp to b13269 and adds MLX-side work for Qwen4 and 3.8-flash-next: routed-expert Metal kernels and fused QSA sparse-attention kernels, plus Gemma4 Nemotron Bolt support and Inkling 2 Small.",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc0",
-      "source": "GitHub - ollama/ollama"
+      "description": "NVIDIA released Nemotron 3.5 Decision under OpenMDW 1.1, a small non-generative model for discrete judgments like routing, safety checks and tool calling in agent workflows. It scores 66 on the Artificial Analysis Decision Index — small enough to run locally on a consumer GPU.",
+      "url": "https://af.net/realtime/nvidia-releases-open-8-49b-nemotron-3-5-decision-for-ai-agents/",
+      "source": "AF.NET / VentureBeat"
+    },
+    {
+      "title": "Qwen-Image-2.1 tops LMArena open rankings with 6.70x speedup",
+      "date": "2026-12-14",
+      "description": "Alibaba's Qwen-Image-2.1 is a 7B open-weight unified multimodal diffusion transformer covering text-to-image, single/multi-image editing and transparent RGBA generation via Causal-MMDiT. Alibaba says it ranks first among open-source models overall and across all seven categories on LMArena.",
+      "url": "https://af.net/realtime/alibaba-releases-qwen-image-2-1-with-6-70x-speedup-and-leads-lmarena-open-rankings/",
+      "source": "AF.NET / AI Weekly"
     }
   ]
 }
