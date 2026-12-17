@@ -1,33 +1,33 @@
 {
-  "summary": "Busy 48 hours for open weights: DeepSeek shipped V4.1-Flash-1214 under MIT with a 1M-token context and parallel tool-calling for computer-use agents, while Alibaba previewed Qwen3.8-Flash-Next, an open-weight taste of the Qwen4 architecture. NVIDIA also released Nemotron 3.5 Decision, a small 8.49B open model purpose-built for agent decision-making, and Alibaba's Qwen-Image-2.1 topped LMArena's open rankings.",
+  "summary": "Local AI 本周主角係 runtime 同生态：llama.cpp 今日连发 b13414–b13417 多个 build，Vulkan FP8 matmul、量化 KV cache 等改动陆续落地。中国阵营「有 API 无 weights」趋势成为焦点分析——MiniMax、Qwen4-Max、GLM-5.4 旗舰均无公开权重，只有 DeepSeek 仍 day-one MIT 开源。实用向方面，LM Studio 与 Ollama/llama.cpp/vLLM 嘅对比文章同 Tailscale 用本地模型 vibe-coding 嘅分享都有人热捧。",
   "details": [
     {
-      "title": "DeepSeek releases open-weight V4.1-Flash-1214 with computer use and parallel tool calls",
-      "date": "2026-12-14",
-      "description": "DeepSeek published DeepSeek-V4.1-Flash-1214 as open weights under the MIT license, adding autonomous desktop computer use, screen reading and parallel tool execution. It carries a 1M-token context window, scores 83.3 on OSWorld V2.1, and tops the Blackbox Arena hacking leaderboard at the lowest cost per solution. At 500GB+ the weights are datacenter-class, but Cloudflare already serves it on Workers AI.",
-      "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-adds-computer-use-and-parallel-tool-calls/",
-      "source": "MarkTechPost"
+      "title": "llama.cpp 今日连发多个 build：b13414–b13417  rapid-fire 更新",
+      "date": "2026-12-17",
+      "description": "llama.cpp 今日（12月17日）一天内连发 b13414、b13415、b13417 三个 build，最新嘅 b13417 加入 CUDA noncontiguous argmax / cross-entropy 支援。近期改动仲包括 Vulkan FP8 matmul、CPU backend 量化 KV cache 改善同 Apple Silicon Metal kernel 升级，对 8–32GB VRAM 用家实质受益。",
+      "url": "https://github.com/ggml-org/llama.cpp/releases",
+      "source": "GitHub / ggml-org/llama.cpp"
     },
     {
-      "title": "Qwen3.8-Flash-Next: open-weight preview of the Qwen4 architecture",
+      "title": "中国旗舰模型「重料缺席」：五大旗舰四个无公开权重",
+      "date": "2026-12-16",
+      "description": "Inside China's Machine 嘅分析指出 MiniMax M4、Qwen4-Max、GLM-5.4、Step 5 四款高分旗舰全部 API-only、无下载权重，Z.ai 话会「安全强化后」先开源但无日期；只有 DeepSeek 仍然发布日即出 MIT 权重。文章亦讨论中国开源监管草案对「开放权重」嘅影响，本地部署选型要逐只查真确 license。",
+      "url": "https://www.icmintelligence.com/p/weights-now-come-second",
+      "source": "Inside China's Machine (Substack)"
+    },
+    {
+      "title": "I tried Ollama, llama.cpp, and vLLM, but LM Studio is the only one that made local AI click",
       "date": "2026-12-15",
-      "description": "Alibaba listed Qwen3.8-Flash-Next on OpenRouter as an experimental open-weight preview of the Qwen4 architecture — a reported ~180B-parameter sparse MoE with hybrid attention, native 262K context, and text, image and video input. Pricing lands at $0.15/$0.50 per million tokens; no tool calling yet.",
-      "url": "https://aiholics.com/qwen3-8-flash-next-openrouter-qwen4-preview/",
-      "source": "AIholics"
+      "description": "How-To Geek 作者 Patrick Campanale 实测四个本地推理工具后认为 LM Studio 对一般用家最啱玩：GUI 搵模型、一行唔使搞；Ollama 适合开发者 scripting，llama.cpp 最快但最食经验，vLLM 就唔係为单机而设。想入门本地 LLM 嘅可以参考佢嘅取舍逻辑。",
+      "url": "https://tech.yahoo.com/ai/meta-ai/articles/tried-ollama-llama-cpp-vllm-153116699.html",
+      "source": "How-To Geek (via Yahoo Tech)"
     },
     {
-      "title": "NVIDIA ships Nemotron 3.5 Decision, an 8.49B open model for AI agent decisions",
-      "date": "2026-12-14",
-      "description": "NVIDIA released Nemotron 3.5 Decision under OpenMDW 1.1, a small non-generative model for discrete judgments like routing, safety checks and tool calling in agent workflows. It scores 66 on the Artificial Analysis Decision Index — small enough to run locally on a consumer GPU.",
-      "url": "https://af.net/realtime/nvidia-releases-open-8-49b-nemotron-3-5-decision-for-ai-agents/",
-      "source": "AF.NET / VentureBeat"
-    },
-    {
-      "title": "Qwen-Image-2.1 tops LMArena open rankings with 6.70x speedup",
-      "date": "2026-12-14",
-      "description": "Alibaba's Qwen-Image-2.1 is a 7B open-weight unified multimodal diffusion transformer covering text-to-image, single/multi-image editing and transparent RGBA generation via Causal-MMDiT. Alibaba says it ranks first among open-source models overall and across all seven categories on LMArena.",
-      "url": "https://af.net/realtime/alibaba-releases-qwen-image-2-1-with-6-70x-speedup-and-leads-lmarena-open-rankings/",
-      "source": "AF.NET / AI Weekly"
+      "title": "Tailscale 工程师用本地模型 vibe-code「Bankee Doodle」",
+      "date": "2026-12-16",
+      "description": "Tailscale 博客分享点样纯靠本地 LLM（LM Studio 跑本地模型）vibe-code 一个小项目「Bankee Doodle」，全程唔使 cloud API。文章对「本地模型做到未做到 coding agent」嘅实际体验有参考值，配合 Tailscale  networking 仲可以远程 access 架部机。",
+      "url": "https://tailscale.com/blog/vibe-coding-lm-studio-local-models",
+      "source": "Tailscale Blog"
     }
   ]
 }
