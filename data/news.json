@@ -1,33 +1,33 @@
 {
-  "summary": "Local AI 本周主角係 runtime 同生态：llama.cpp 今日连发 b13414–b13417 多个 build，Vulkan FP8 matmul、量化 KV cache 等改动陆续落地。中国阵营「有 API 无 weights」趋势成为焦点分析——MiniMax、Qwen4-Max、GLM-5.4 旗舰均无公开权重，只有 DeepSeek 仍 day-one MIT 开源。实用向方面，LM Studio 与 Ollama/llama.cpp/vLLM 嘅对比文章同 Tailscale 用本地模型 vibe-coding 嘅分享都有人热捧。",
+  "summary": "Meta released Muse Glimmer 1.5, a 30B dense multimodal agentic/coding model under Apache 2.0 that Meta claims beats Qwen4-35B-A3B and Qwen 3.8-27B on agent benchmarks and runs locally on a single consumer GPU. Ollama shipped v0.40.24 with Ai2's MolmoWeb2 browser agents (2B-27B) and a v0.40.25-rc0 pre-release adding Muse Glimmer 1.5 and Mistral 5's NemoChonk for MLX, while llama.cpp published the b13506 pre-release on Dec 19.",
   "details": [
     {
-      "title": "llama.cpp 今日连发多个 build：b13414–b13417  rapid-fire 更新",
+      "title": "Meta releases Muse Glimmer 1.5: 30B local agentic/coding model",
+      "date": "2026-12-18",
+      "description": "A 30-billion-parameter dense multimodal model under Apache 2.0, claiming best-in-class agentic and coding results (e.g. DeepSWE v1.1 74.1, AA-Briefcase Elo 1,547) versus Qwen4-35B-A3B and Qwen 3.8-27B, with INT4/NVFP4 quantizations, DFlash-2 drafters, and support for llama.cpp and ExecuTorch.",
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "source": "Meta Research"
+    },
+    {
+      "title": "Ollama v0.40.24 adds MolmoWeb2 browser agents (2B to 27B)",
       "date": "2026-12-17",
-      "description": "llama.cpp 今日（12月17日）一天内连发 b13414、b13415、b13417 三个 build，最新嘅 b13417 加入 CUDA noncontiguous argmax / cross-entropy 支援。近期改动仲包括 Vulkan FP8 matmul、CPU backend 量化 KV cache 改善同 Apple Silicon Metal kernel 升级，对 8–32GB VRAM 用家实质受益。",
-      "url": "https://github.com/ggml-org/llama.cpp/releases",
-      "source": "GitHub / ggml-org/llama.cpp"
+      "description": "Ai2's MolmoWeb2 open browser-agent family is now supported locally in Ollama, with sizes from 2B to 27B (9B as a good starting point, 256K context) that complete website tasks by reading screenshots via Ai2's Chrome extension. The release also improves OpenAI-compatible tool calling and fixes Qwen4 draft-model crashes on Apple silicon.",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+      "source": "Ollama / GitHub"
     },
     {
-      "title": "中国旗舰模型「重料缺席」：五大旗舰四个无公开权重",
-      "date": "2026-12-16",
-      "description": "Inside China's Machine 嘅分析指出 MiniMax M4、Qwen4-Max、GLM-5.4、Step 5 四款高分旗舰全部 API-only、无下载权重，Z.ai 话会「安全强化后」先开源但无日期；只有 DeepSeek 仍然发布日即出 MIT 权重。文章亦讨论中国开源监管草案对「开放权重」嘅影响，本地部署选型要逐只查真确 license。",
-      "url": "https://www.icmintelligence.com/p/weights-now-come-second",
-      "source": "Inside China's Machine (Substack)"
+      "title": "Ollama v0.40.25-rc0 pre-release adds Muse Glimmer 1.5 and Mistral 5 NemoChonk",
+      "date": "2026-12-19",
+      "description": "The pre-release bundles llama.cpp b13494, adds muse-glimmer-1.5, and adds NemoChonk (Mistral 5) with quantized trunk import for the MLX runner, plus MLX draft-block verification improvements.",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0",
+      "source": "Ollama / GitHub"
     },
     {
-      "title": "I tried Ollama, llama.cpp, and vLLM, but LM Studio is the only one that made local AI click",
-      "date": "2026-12-15",
-      "description": "How-To Geek 作者 Patrick Campanale 实测四个本地推理工具后认为 LM Studio 对一般用家最啱玩：GUI 搵模型、一行唔使搞；Ollama 适合开发者 scripting，llama.cpp 最快但最食经验，vLLM 就唔係为单机而设。想入门本地 LLM 嘅可以参考佢嘅取舍逻辑。",
-      "url": "https://tech.yahoo.com/ai/meta-ai/articles/tried-ollama-llama-cpp-vllm-153116699.html",
-      "source": "How-To Geek (via Yahoo Tech)"
-    },
-    {
-      "title": "Tailscale 工程师用本地模型 vibe-code「Bankee Doodle」",
-      "date": "2026-12-16",
-      "description": "Tailscale 博客分享点样纯靠本地 LLM（LM Studio 跑本地模型）vibe-code 一个小项目「Bankee Doodle」，全程唔使 cloud API。文章对「本地模型做到未做到 coding agent」嘅实际体验有参考值，配合 Tailscale  networking 仲可以远程 access 架部机。",
-      "url": "https://tailscale.com/blog/vibe-coding-lm-studio-local-models",
-      "source": "Tailscale Blog"
+      "title": "llama.cpp b13506 pre-release published",
+      "date": "2026-12-19",
+      "description": "The latest llama.cpp pre-release (b13506) ships prebuilt binaries for macOS, Windows, Linux, Android and Snapdragon/NPU targets, including a Vulkan fix growing the FA scratch buffer in larger steps. It is a routine rapid-fire build rather than a feature release.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13506",
+      "source": "llama.cpp / GitHub"
     }
   ]
 }
