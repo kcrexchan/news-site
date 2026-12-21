@@ -1,26 +1,26 @@
 {
-  "summary": "本地 LLM 工具鏈連續更新：Ollama v0.40.25 升級 llama.cpp b13494 並加入 Mistral 5（NemoChonk）MLX 支援，LM Studio Bionic 1.2.6 加入 Qwen4 MLX 並改善 prompt caching。同時實測顯示 Mistral 5 Nano 即使在單張 H100 80GB 上也無法開啟其宣傳的 1M-token context。",
+  "summary": "本地 LLM 工具鏈繼續快速迭代：llama.cpp 發布 b13565，新增針對非常小 K 的 CUDA mul_mat 路徑；LM Studio Bionic 1.2.7 加入 Muse Glimmer 1.5 本地支援及 Mistral 5（NemoChonk）工具調用；Ollama v0.40.25 同步升級 llama.cpp b13494 並為 Mistral 5 加入 MLX 支援。",
   "details": [
     {
-      "title": "Ollama v0.40.25: llama.cpp b13494, Mistral 5 MLX support",
-      "date": "2026-12-19",
-      "description": "Ollama v0.40.25 ships llama.cpp bump b13494, adds NemoChonk (Mistral 5) with quantized trunk import for the MLX runner, adds muse-glimmer-1.5, and improves MLX draft-block verification behind a lone verification.",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "title": "llama.cpp b13565 adds CUDA mul_mat path for very small K",
+      "date": "2026-12-21",
+      "description": "llama.cpp pre-release b13565 adds a CUDA mul_mat path for very small K, with per-tensor and per-channel scaled-weight support and tests across all weight types. Binaries are published for macOS, Linux, Windows and Android, including CUDA 12.8/13.5, Vulkan and Snapdragon builds.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13565",
       "source": "GitHub"
     },
     {
-      "title": "LM Studio Bionic 1.2.6 adds Qwen4 MLX on macOS",
+      "title": "LM Studio Bionic 1.2.7 adds local Muse Glimmer 1.5 and Mistral 5 tool calls",
       "date": "2026-12-19",
-      "description": "LM Studio Bionic 1.2.6 adds Qwen4 MLX model support on macOS with automatic context sizing and persistent prompt caching, plus fixes for Qwen4 GGUF loading, GPU offload defaults, and MLX tool calls appearing as raw XML.",
+      "description": "LM Studio Bionic 1.2.7 adds local Muse Glimmer 1.5 support, tool calls for more NemoChonk (Mistral 5) models, DeepSeek V4.1 reasoning and tool-call support, and LM Link fixes for brief network failures and stalled Hugging Face downloads.",
       "url": "https://lmstudio.ai/changelog",
       "source": "LM Studio"
     },
     {
-      "title": "Mistral 5 Nano tested locally: 1M-token context does not fit on one H100 80GB",
-      "date": "2026-12-20",
-      "description": "ComputingForGeeks measured Mistral 5 Nano loading 59.75 GiB of weights on a single H100 80GB in 46.6 seconds, leaving only 1.66 GiB for KV cache, so vLLM refused the full 1M-token context and estimated a maximum of 270,336 tokens.",
-      "url": "https://computingforgeeks.com/run-mistral-5-nano-locally/",
-      "source": "ComputingForGeeks"
+      "title": "Ollama v0.40.25: llama.cpp b13494, Mistral 5 MLX support",
+      "date": "2026-12-19",
+      "description": "Ollama v0.40.25 ships llama.cpp bump b13494, adds NemoChonk (Mistral 5) with quantized trunk import for the MLX runner, adds muse-glimmer-1.5, improves MLX draft-block verification, and skips opening a browser for sign-in on headless Linux.",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "source": "GitHub"
     }
   ]
 }
