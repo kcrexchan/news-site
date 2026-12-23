@@ -1,19 +1,26 @@
 {
-  "summary": "Liquid AI released hardware-aware DFlash2 draft models for its LFM3 family, pushing on-device decoding to 1,353 tok/s on Apple M5 Max and 178 tok/s on a Galaxy S26 Ultra. In parallel, llama.cpp added support for the Quark hybrid architecture, expanding local model coverage.",
+  "summary": "llama.cpp b13638 landed on Dec 22 with Inkling 2 depth-mix optimizations, and a Dec 23 runtime roundup pinned Ollama v0.40.25 and LM Studio 0.4.32 (both Dec 19) against vLLM v0.35.0. Fresh Dec 22-23 testing also put Mistral 5 Nano at 9.5 tok/s and NVIDIA Nemotron Cascade 3 at 22.5 tok/s on CPU via llama.cpp.",
   "details": [
     {
-      "title": "Liquid AI releases LFM3-DFlash2 draft models for edge devices",
-      "date": "2026-12-21",
-      "description": "DFlash2 draft models for LFM3-1.7B and LFM3-VL-2B use hardware-specific draft tree sizes, reaching 1,353 tok/s (text) and 1,283 tok/s (vision) on Apple M5 Max and 178 tok/s (text) and 195 tok/s (vision) on the Snapdragon 8 Elite Gen 5 Galaxy S26 Ultra, with DSpark alternatives for lower-compute chips like Apple M4.",
-      "url": "https://www.liquid.ai/blog/lfm3-dflash2",
-      "source": "Liquid AI"
+      "title": "llama.cpp b13638 optimizes Inkling 2 depth mix with OUT_PROD",
+      "date": "2026-12-22",
+      "description": "Pre-release b13638 (Dec 22) computes the Inkling 2 depth mix as an outer product via ggml_out_prod where backends support it, removing transposed copies on CUDA, Vulkan and SYCL. Reported Inkling 2 Mini Q4_K_M gains on RTX 5090: CUDA tg128 163.8 to 166.6 t/s and pp512 4483 to 4609 t/s.",
+      "url": "https://whatsnew.fyi/product/llama-cpp",
+      "source": "What's New / ggml-org"
     },
     {
-      "title": "llama.cpp b13559 adds support for the Quark hybrid model architecture",
-      "date": "2026-12-20",
-      "description": "The b13559 pre-release adds Quark (QuarkForCausalLM), a 16-layer hybrid with 12 sliding-window attention layers blended with gated short convolutions and 4 global GQA layers, including YaRN support for its 1M-context checkpoints and a hybrid iSWA memory layout.",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13559",
-      "source": "GitHub"
+      "title": "Ollama v0.40.25 and LM Studio 0.4.32 checked in Dec 23 runtime roundup",
+      "date": "2026-12-23",
+      "description": "A Dec 23, 2026 comparison checked Ollama v0.40.25 (Dec 19) and LM Studio 0.4.32 (Dec 19), with LM Studio 0.4.32 adding DeepSeek V4.1 reasoning and tool-call parsing plus automatic flash-attention and load-mode selection for llama.cpp. vLLM v0.35.0 was also listed as the December stable release.",
+      "url": "https://shattered.io/ollama-vs-lm-studio-vs-llama-cpp-vs-vllm-local-llm-runtimes-2026/",
+      "source": "Shattered"
+    },
+    {
+      "title": "Mistral 5 Nano and Nemotron Cascade 3 tested locally with llama.cpp",
+      "date": "2026-12-23",
+      "description": "ComputingForGeeks reread and reran models on Dec 22 with llama.cpp b13598 on 16 vCPUs: Mistral 5 Nano (95B total / 6.7B active) hit 9.5 tok/s, and NVIDIA Nemotron-Labs Cascade 3 30B-A3B hit 22.5 tok/s, described as the fastest CPU model tested. Mistral 5 Flash (422B / 24B active) was noted as third among open models on the Artificial Analysis index.",
+      "url": "https://computingforgeeks.com/open-source-llm-comparison/",
+      "source": "ComputingForGeeks"
     }
   ]
 }
