@@ -1,24 +1,17 @@
 {
-  "summary": "llama.cpp b13638 landed on Dec 22 with Inkling 2 depth-mix optimizations, and a Dec 23 runtime roundup pinned Ollama v0.40.25 and LM Studio 0.4.32 (both Dec 19) against vLLM v0.35.0. Fresh Dec 22-23 testing also put Mistral 5 Nano at 9.5 tok/s and NVIDIA Nemotron Cascade 3 at 22.5 tok/s on CPU via llama.cpp.",
+  "summary": "Ollama shipped v0.40.26-rc1 with a native agent runtime and JSON chat save/load, while local-model testing updated on Dec 23 found Mistral 5 Nano and NVIDIA's Nemotron-Labs Cascade 3 running fast on CPU via llama.cpp.",
   "details": [
     {
-      "title": "llama.cpp b13638 optimizes Inkling 2 depth mix with OUT_PROD",
-      "date": "2026-12-22",
-      "description": "Pre-release b13638 (Dec 22) computes the Inkling 2 depth mix as an outer product via ggml_out_prod where backends support it, removing transposed copies on CUDA, Vulkan and SYCL. Reported Inkling 2 Mini Q4_K_M gains on RTX 5090: CUDA tg128 163.8 to 166.6 t/s and pp512 4483 to 4609 t/s.",
-      "url": "https://whatsnew.fyi/product/llama-cpp",
-      "source": "What's New / ggml-org"
+      "title": "Ollama v0.40.26-rc1 adds native agent runtime and JSON chat save/load",
+      "date": "2026-12-24",
+      "description": "Ollama v0.40.26-rc1, published 2026-12-24, adds a native agent runtime to Ollama, lets ollama run -x save and load chats as JSON, rewrites Muse Glimmer tool calling, and buffers streamed Responses API text and reasoning by item.",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1",
+      "source": "GitHub / Ollama"
     },
     {
-      "title": "Ollama v0.40.25 and LM Studio 0.4.32 checked in Dec 23 runtime roundup",
+      "title": "Mistral 5 Nano and Nemotron-Labs Cascade 3 tested locally on CPU",
       "date": "2026-12-23",
-      "description": "A Dec 23, 2026 comparison checked Ollama v0.40.25 (Dec 19) and LM Studio 0.4.32 (Dec 19), with LM Studio 0.4.32 adding DeepSeek V4.1 reasoning and tool-call parsing plus automatic flash-attention and load-mode selection for llama.cpp. vLLM v0.35.0 was also listed as the December stable release.",
-      "url": "https://shattered.io/ollama-vs-lm-studio-vs-llama-cpp-vs-vllm-local-llm-runtimes-2026/",
-      "source": "Shattered"
-    },
-    {
-      "title": "Mistral 5 Nano and Nemotron Cascade 3 tested locally with llama.cpp",
-      "date": "2026-12-23",
-      "description": "ComputingForGeeks reread and reran models on Dec 22 with llama.cpp b13598 on 16 vCPUs: Mistral 5 Nano (95B total / 6.7B active) hit 9.5 tok/s, and NVIDIA Nemotron-Labs Cascade 3 30B-A3B hit 22.5 tok/s, described as the fastest CPU model tested. Mistral 5 Flash (422B / 24B active) was noted as third among open models on the Artificial Analysis index.",
+      "description": "ComputingForGeeks updated its open-source LLM comparison on Dec 23 after testing on Dec 22 with llama.cpp: Mistral 5 Nano (95B total, 7B active) ran at 9.5 tok/s on 16 vCPUs, while NVIDIA's Nemotron-Labs Cascade 3 30B-A3B was the fastest CPU model tested at 22.5 tok/s.",
       "url": "https://computingforgeeks.com/open-source-llm-comparison/",
       "source": "ComputingForGeeks"
     }
