@@ -1,19 +1,33 @@
 {
-  "summary": "Ollama shipped v0.40.26-rc1 with a native agent runtime and JSON chat save/load, while local-model testing updated on Dec 23 found Mistral 5 Nano and NVIDIA's Nemotron-Labs Cascade 3 running fast on CPU via llama.cpp.",
+  "summary": "llama.cpp shipped two pre-releases in two days, including b13710 on Christmas Day with a new OpenCL CONV_3D kernel and b13665's cuBLAS tuning for sm_80 GPUs. Ollama v0.40.26 improved tool calling for Muse Glimmer 1.0/1.5 and MLX prompt caching, while Tokyo Tech released GPT-OSS-Swallow v0.2, a 20B Japanese-English model with 128k context and tool calling.",
   "details": [
     {
-      "title": "Ollama v0.40.26-rc1 adds native agent runtime and JSON chat save/load",
-      "date": "2026-12-24",
-      "description": "Ollama v0.40.26-rc1, published 2026-12-24, adds a native agent runtime to Ollama, lets ollama run -x save and load chats as JSON, rewrites Muse Glimmer tool calling, and buffers streamed Responses API text and reasoning by item.",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1",
-      "source": "GitHub / Ollama"
+      "title": "llama.cpp b13710 adds OpenCL CONV_3D GMEM bin kernel",
+      "date": "2026-12-25",
+      "description": "Pre-release b13710, published 25 Dec 2026, adds an OpenCL CONV_3D GMEM bin kernel (#32269) and ships builds for macOS Apple Silicon, Linux x64/arm64, Windows, Android, iOS and Snapdragon CPU/GPU/NPU targets.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13710",
+      "source": "GitHub"
     },
     {
-      "title": "Mistral 5 Nano and Nemotron-Labs Cascade 3 tested locally on CPU",
+      "title": "Ollama v0.40.26 improves Muse Glimmer tool calling and MLX caching",
+      "date": "2026-12-24",
+      "description": "Ollama v0.40.26, released 24 Dec 2026, makes tool calling more reliable with Muse Glimmer 1.0 and 1.5, keeps the MLX prompt cache when a client edits a reply in Claude Code, and speeds up streaming of long responses through the OpenAI-compatible Responses API.",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "source": "GitHub"
+    },
+    {
+      "title": "Tokyo Tech releases GPT-OSS-Swallow v0.2 (20B, 128k context, tool calling)",
+      "date": "2026-12-24",
+      "description": "GPT-OSS-Swallow v0.2 is a 20B-parameter Japanese and English family based on GPT-OSS-20B, with CPT, SFT and RL checkpoints. All support a 131,072-token context, and the SFT/RL models add tool calling and agentic-task training.",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2.1",
+      "source": "Hugging Face"
+    },
+    {
+      "title": "llama.cpp b13665 switches sm_80 CUDA builds from MMQ to cuBLAS",
       "date": "2026-12-23",
-      "description": "ComputingForGeeks updated its open-source LLM comparison on Dec 23 after testing on Dec 22 with llama.cpp: Mistral 5 Nano (95B total, 7B active) ran at 9.5 tok/s on 16 vCPUs, while NVIDIA's Nemotron-Labs Cascade 3 30B-A3B was the fastest CPU model tested at 22.5 tok/s.",
-      "url": "https://computingforgeeks.com/open-source-llm-comparison/",
-      "source": "ComputingForGeeks"
+      "description": "Pre-release b13665, published 23 Dec 2026, uses cuBLAS instead of MMQ for ne11 >= 256 on sm_80 GPUs and replaces the blanket cutoff with per-type MMQ batch limits tuned via llama-bench prompt-processing sweeps.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13665",
+      "source": "GitHub"
     }
   ]
 }
