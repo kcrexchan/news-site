@@ -1,33 +1,33 @@
 {
-  "summary": "llama.cpp shipped two pre-releases in two days, including b13710 on Christmas Day with a new OpenCL CONV_3D kernel and b13665's cuBLAS tuning for sm_80 GPUs. Ollama v0.40.26 improved tool calling for Muse Glimmer 1.0/1.5 and MLX prompt caching, while Tokyo Tech released GPT-OSS-Swallow v0.2, a 20B Japanese-English model with 128k context and tool calling.",
+  "summary": "Christmas-week open-weight drops dominated: inclusionAI's 564B Ling-3.3-flash landed quietly on Hugging Face, Japan's llm-jp-4.2-8b-thinking shipped with full training data, and Tencent's Hy4.1 Flash got local GGUF builds. Meanwhile llama.cpp added a Qwen4 prefill optimisation for Adreno GPUs, a step toward faster on-device inference.",
   "details": [
     {
-      "title": "llama.cpp b13710 adds OpenCL CONV_3D GMEM bin kernel",
+      "title": "inclusionAI drops Ling-3.3-flash: 564B multimodal MoE, 25B active, 1M context",
       "date": "2026-12-25",
-      "description": "Pre-release b13710, published 25 Dec 2026, adds an OpenCL CONV_3D GMEM bin kernel (#32269) and ships builds for macOS Apple Silicon, Linux x64/arm64, Windows, Android, iOS and Snapdragon CPU/GPU/NPU targets.",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13710",
-      "source": "GitHub"
+      "description": "Ant Group's inclusionAI quietly released Ling-3.3-flash on Hugging Face with MIT-licensed FP8 weights (about 566.7 GB across 53 shards). It takes text, image and video over a 1M-token context, with 25B active per token across 72 layers and 512 routed experts. Vendor claims put its Artificial Analysis Intelligence Index v5.1.1 score at 41, up 11 points from Ling-3.2-flash, though full-context serving still wants eight H200/B200-class GPUs.",
+      "url": "https://aifrontierpost.com/articles/inclusionai-ling-3-3-flash-open-weights-dec25/",
+      "source": "AI Frontier Post"
     },
     {
-      "title": "Ollama v0.40.26 improves Muse Glimmer tool calling and MLX caching",
-      "date": "2026-12-24",
-      "description": "Ollama v0.40.26, released 24 Dec 2026, makes tool calling more reliable with Muse Glimmer 1.0 and 1.5, keeps the MLX prompt cache when a client edits a reply in Claude Code, and speeds up streaming of long responses through the OpenAI-compatible Responses API.",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-      "source": "GitHub"
+      "title": "llm-jp releases llm-jp-4.2-8b-thinking with weights and training data",
+      "date": "2026-12-25",
+      "description": "Japan's LLM-jp project (National Institute of Informatics) published llm-jp-4.2-8b-thinking, an 8.59B dense model with a 65,536-token context under Apache-2.0. Unusually, the release includes pre-training and mid-training corpora plus SFT, DPO and RL datasets, trained on 11.7T tokens. Its reported overall score rose from 55.45 to 67.14 across five categories, roughly matching Qwen3.5-9B overall.",
+      "url": "https://blog.gravitywell.xyz/ant-group-releases-ling-3-3-flash-a-560b-25b-multimodal-moe-under-mit-llm-jp-releases-llm-jp-4-2-8b-thinking-with-weights-and-training-data/",
+      "source": "Gravity Well"
     },
     {
-      "title": "Tokyo Tech releases GPT-OSS-Swallow v0.2 (20B, 128k context, tool calling)",
-      "date": "2026-12-24",
-      "description": "GPT-OSS-Swallow v0.2 is a 20B-parameter Japanese and English family based on GPT-OSS-20B, with CPT, SFT and RL checkpoints. All support a 131,072-token context, and the SFT/RL models add tool calling and agentic-task training.",
-      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2.1",
-      "source": "Hugging Face"
+      "title": "Xylolabs publishes Hy4.1 Flash GGUF files for local llama.cpp use",
+      "date": "2026-12-25",
+      "description": "Quantized llama.cpp GGUF builds of Tencent's Hy4.1 Flash (220B total, 12B active per token, text and image, up to 1M context) are now available, ranging from 91.9 GB (IQ2_M) to 201.5 GB (Q8_0), with Q4_K_M at 133.5 GB. The card reports 98.0% top-token agreement for Q4_K_M versus BF16 and requires llama.cpp build b13681 or later, with a separate 35.6 GB Engram table kept on disk.",
+      "url": "https://ai.info/news/xylolabs-hy41-flash-gguf-local-deployments",
+      "source": "AI.info"
     },
     {
-      "title": "llama.cpp b13665 switches sm_80 CUDA builds from MMQ to cuBLAS",
-      "date": "2026-12-23",
-      "description": "Pre-release b13665, published 23 Dec 2026, uses cuBLAS instead of MMQ for ne11 >= 256 on sm_80 GPUs and replaces the blanket cutoff with per-type MMQ batch limits tuned via llama-bench prompt-processing sweeps.",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13665",
-      "source": "GitHub"
+      "title": "llama.cpp b13714 optimises Qwen4 prefill on Adreno GPUs",
+      "date": "2026-12-25",
+      "description": "llama.cpp pre-release b13714 (published 2026-12-25T21:42Z) adds OpenCL optimisation of Qwen4 prefill and narrow-batch matmuls on Adreno GPUs (#35464), targeting faster local inference on mobile and Qualcomm-powered hardware. The same day's builds also landed SYCL/Xe2 flash-attention work, with b13721 on Dec 26 enabling XMX ESIMD kernels on Panther Lake and Wildcat Lake.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13714",
+      "source": "llama.cpp GitHub"
     }
   ]
 }
