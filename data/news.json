@@ -1,33 +1,33 @@
 {
-  "summary": "Christmas-week open-weight drops dominated: inclusionAI's 564B Ling-3.3-flash landed quietly on Hugging Face, Japan's llm-jp-4.2-8b-thinking shipped with full training data, and Tencent's Hy4.1 Flash got local GGUF builds. Meanwhile llama.cpp added a Qwen4 prefill optimisation for Adreno GPUs, a step toward faster on-device inference.",
+  "summary": "Axera's AX8860P NPU ran Qwen4-35B-A3B locally at up to 209.5 tok/s without a discrete GPU, while Qualcomm Snapdragon NPU tests showed offloading local LLMs can cut CPU use from 100% to 21% at a modest speed cost. Open-source NPU progress also landed with Thames freeing the BeagleY-AI's 4 TOPS accelerator from TI's SDK, and Samsung's mass-produced Exynos 2700 boosted NPU performance 33%.",
   "details": [
     {
-      "title": "inclusionAI drops Ling-3.3-flash: 564B multimodal MoE, 25B active, 1M context",
-      "date": "2026-12-25",
-      "description": "Ant Group's inclusionAI quietly released Ling-3.3-flash on Hugging Face with MIT-licensed FP8 weights (about 566.7 GB across 53 shards). It takes text, image and video over a 1M-token context, with 25B active per token across 72 layers and 512 routed experts. Vendor claims put its Artificial Analysis Intelligence Index v5.1.1 score at 41, up 11 points from Ling-3.2-flash, though full-context serving still wants eight H200/B200-class GPUs.",
-      "url": "https://aifrontierpost.com/articles/inclusionai-ling-3-3-flash-open-weights-dec25/",
-      "source": "AI Frontier Post"
+      "title": "Axera AX8860P NPU runs Qwen4-35B-A3B at 209.5 tok/s without a GPU",
+      "date": "2026-12-27",
+      "description": "On the 64 GB A256S Kit, Axera's AX8860P NPU hit 209.5 tok/s on math, 168 tok/s on coding, 101.8 tok/s on Chinese Q&A and 85.5 tok/s at 255K context for the 35B MoE model (3B active parameters). Sipeed also opened a live remote trial at trial.sipeed.com for hands-on testing.",
+      "url": "https://xerj.org/science/axera-ax8860p-npu-qwen4-35b-benchmark",
+      "source": "XERJ"
     },
     {
-      "title": "llm-jp releases llm-jp-4.2-8b-thinking with weights and training data",
-      "date": "2026-12-25",
-      "description": "Japan's LLM-jp project (National Institute of Informatics) published llm-jp-4.2-8b-thinking, an 8.59B dense model with a 65,536-token context under Apache-2.0. Unusually, the release includes pre-training and mid-training corpora plus SFT, DPO and RL datasets, trained on 11.7T tokens. Its reported overall score rose from 55.45 to 67.14 across five categories, roughly matching Qwen3.5-9B overall.",
-      "url": "https://blog.gravitywell.xyz/ant-group-releases-ling-3-3-flash-a-560b-25b-multimodal-moe-under-mit-llm-jp-releases-llm-jp-4-2-8b-thinking-with-weights-and-training-data/",
-      "source": "Gravity Well"
+      "title": "Snapdragon X NPU cuts CPU use from 100% to 21% running an 8B local model",
+      "date": "2026-12-26",
+      "description": "A Moon-Beam 1 8B benchmark on a Snapdragon X laptop showed the Hexagon NPU matching time-to-first-token (5.353s vs 5.402s) but trailing on throughput (26.5 vs 36.1 tok/s), while dropping CPU utilization from 99.6% to 21.1% — leaving headroom for multitasking.",
+      "url": "https://wccftech.com/snapdragon-npu-reduces-cpu-usage-local-ai/",
+      "source": "Wccftech"
     },
     {
-      "title": "Xylolabs publishes Hy4.1 Flash GGUF files for local llama.cpp use",
-      "date": "2026-12-25",
-      "description": "Quantized llama.cpp GGUF builds of Tencent's Hy4.1 Flash (220B total, 12B active per token, text and image, up to 1M context) are now available, ranging from 91.9 GB (IQ2_M) to 201.5 GB (Q8_0), with Q4_K_M at 133.5 GB. The card reports 98.0% top-token agreement for Q4_K_M versus BF16 and requires llama.cpp build b13681 or later, with a separate 35.6 GB Engram table kept on disk.",
-      "url": "https://ai.info/news/xylolabs-hy41-flash-gguf-local-deployments",
-      "source": "AI.info"
+      "title": "Thames open-source driver unlocks BeagleY-AI's 4 TOPS NPU without TI's SDK",
+      "date": "2026-12-26",
+      "description": "Tomeu Vizoso's Thames provides an open Linux kernel driver, Mesa userspace driver and firmware for the TI AM67A's two 2 TOPS C7x DSP cores, running unmodified LiteRT apps via Mesa Teflon. SSDLite MobileDet inference completed in 15.8 ms on a single DSP core.",
+      "url": "https://circuitdigest.com/news/thames-open-source-driver-unlocks-beagley-ais-4-tops-npu-without-tis-sdk",
+      "source": "Circuit Digest"
     },
     {
-      "title": "llama.cpp b13714 optimises Qwen4 prefill on Adreno GPUs",
-      "date": "2026-12-25",
-      "description": "llama.cpp pre-release b13714 (published 2026-12-25T21:42Z) adds OpenCL optimisation of Qwen4 prefill and narrow-batch matmuls on Adreno GPUs (#35464), targeting faster local inference on mobile and Qualcomm-powered hardware. The same day's builds also landed SYCL/Xe2 flash-attention work, with b13721 on Dec 26 enabling XMX ESIMD kernels on Panther Lake and Wildcat Lake.",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13714",
-      "source": "llama.cpp GitHub"
+      "title": "Samsung Exynos 2700 enters mass production with NPU performance up 33%",
+      "date": "2026-12-26",
+      "description": "The 2nm GAA chip, disclosed as mass-produced on December 26, improves NPU performance by up to 33% and NPU power efficiency by up to 50% over the Exynos 2600, targeting on-device AI agents. CPU performance is up 19% and thermal resistance down 20% via side-by-side packaging; Galaxy S27 use is rumoured but unconfirmed.",
+      "url": "https://www.news1.kr/en/industry/1000024012",
+      "source": "News1"
     }
   ]
 }
