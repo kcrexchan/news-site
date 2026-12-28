@@ -1,33 +1,26 @@
 {
-  "summary": "Axera's AX8860P NPU ran Qwen4-35B-A3B locally at up to 209.5 tok/s without a discrete GPU, while Qualcomm Snapdragon NPU tests showed offloading local LLMs can cut CPU use from 100% to 21% at a modest speed cost. Open-source NPU progress also landed with Thames freeing the BeagleY-AI's 4 TOPS accelerator from TI's SDK, and Samsung's mass-produced Exynos 2700 boosted NPU performance 33%.",
+  "summary": "InclusionAI released the Ling-3.3-flash multimodal MoE and a compact 1.75 GB Uni-Merge checkpoint, while OpenMOSS open-sourced ETA-RL-27B, a 27B embodied robot agent fine-tuned from Qwen3.8-27B. Together they show open-weight releases spanning frontier-scale multimodal MoE down to edge-sized merged checkpoints.",
   "details": [
     {
-      "title": "Axera AX8860P NPU runs Qwen4-35B-A3B at 209.5 tok/s without a GPU",
-      "date": "2026-12-27",
-      "description": "On the 64 GB A256S Kit, Axera's AX8860P NPU hit 209.5 tok/s on math, 168 tok/s on coding, 101.8 tok/s on Chinese Q&A and 85.5 tok/s at 255K context for the 35B MoE model (3B active parameters). Sipeed also opened a live remote trial at trial.sipeed.com for hands-on testing.",
-      "url": "https://xerj.org/science/axera-ax8860p-npu-qwen4-35b-benchmark",
-      "source": "XERJ"
+      "title": "InclusionAI releases Ling-3.3-flash, a 560B multimodal MoE with 25B active parameters",
+      "date": "2026-12-26",
+      "description": "Ling-3.3-flash is an open-weight MIT multimodal MoE with 560B total parameters, 25B active per token, 512 routed experts and a 1M-token context for text, image and video. It scored 41 on the Artificial Analysis Intelligence Index v5.1.1, 39.0% on Terminal-Bench-Science 0.1 and 78.7 on AutomationBench-AA.",
+      "url": "https://af.net/realtime/inclusionai-releases-560b-parameter-multimodal-model-ling-3-3-flash-under-mit-license/",
+      "source": "AF.NET"
     },
     {
-      "title": "Snapdragon X NPU cuts CPU use from 100% to 21% running an 8B local model",
-      "date": "2026-12-26",
-      "description": "A Moon-Beam 1 8B benchmark on a Snapdragon X laptop showed the Hexagon NPU matching time-to-first-token (5.353s vs 5.402s) but trailing on throughput (26.5 vs 36.1 tok/s), while dropping CPU utilization from 99.6% to 21.1% — leaving headroom for multitasking.",
-      "url": "https://wccftech.com/snapdragon-npu-reduces-cpu-usage-local-ai/",
-      "source": "Wccftech"
+      "title": "OpenMOSS open-sources ETA-RL-27B, a 27B embodied robot agent",
+      "date": "2026-12-25",
+      "description": "ETA-RL-27B is an open-weight Apache-2.0 multimodal embodied agent fine-tuned from Qwen3.8-27B using end-to-end verifiable reinforcement learning without human demonstrations, with a 262k context window. It reported 79.27% on 438-task Full-Bench simulation, 76.00% on out-of-distribution VLABench and 86.92% on LIBERO-Std.",
+      "url": "https://af.net/realtime/openmoss-releases-open-weight-27b-embodied-agent-eta-rl-27b/",
+      "source": "AF.NET"
     },
     {
-      "title": "Thames open-source driver unlocks BeagleY-AI's 4 TOPS NPU without TI's SDK",
-      "date": "2026-12-26",
-      "description": "Tomeu Vizoso's Thames provides an open Linux kernel driver, Mesa userspace driver and firmware for the TI AM67A's two 2 TOPS C7x DSP cores, running unmodified LiteRT apps via Mesa Teflon. SSDLite MobileDet inference completed in 15.8 ms on a single DSP core.",
-      "url": "https://circuitdigest.com/news/thames-open-source-driver-unlocks-beagley-ais-4-tops-npu-without-tis-sdk",
-      "source": "Circuit Digest"
-    },
-    {
-      "title": "Samsung Exynos 2700 enters mass production with NPU performance up 33%",
-      "date": "2026-12-26",
-      "description": "The 2nm GAA chip, disclosed as mass-produced on December 26, improves NPU performance by up to 33% and NPU power efficiency by up to 50% over the Exynos 2600, targeting on-device AI agents. CPU performance is up 19% and thermal resistance down 20% via side-by-side packaging; Galaxy S27 use is rumoured but unconfirmed.",
-      "url": "https://www.news1.kr/en/industry/1000024012",
-      "source": "News1"
+      "title": "InclusionAI releases a 1.75 GB Uni-Merge Qwen3.5-0.8B checkpoint",
+      "date": "2026-12-25",
+      "description": "Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1 consolidates 16 general and specialist checkpoints into a 1.75 GB bfloat16 checkpoint via ModuleFit under Apache-2.0. It also fixes an infinite thinking delimiter loop in the base 0.8B model, making it a candidate for very small local and edge deployments.",
+      "url": "https://af.net/realtime/inclusionai-releases-1-75-gb-uni-merge-checkpoint-and-ling-3-3-flash-multimodal-weights/",
+      "source": "AF.NET"
     }
   ]
 }
