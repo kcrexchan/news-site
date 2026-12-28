@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Wheel</title>
+<style>
+/* "Ultra" by Astigmatic, ASCII subset, SIL Open Font License 1.1 (openfontlicense.org) */
+@font-face { font-family: Wheel; font-weight: 100 900; src: url(data:font/woff2;base64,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CgoKCgoJCQkJdfJKj0mTJk02vExYWFi40SAqKioqJiYmJtb41tP4piMuLi4uLt74diMu3vgW00QNCQkJCQkJCQkJCQlJSUlJSUlJSUlJSUkpKSkpKSkpKSkpKalu7u02bdq0adOmTZs2bXbr2OayBVeSL6v31WrKbVStNmXNdPs1lpr1hrakvZW9qq3fLNcQ+qR6l9WX+AUEhQwaMmzEqDETpkybMWvOfBdadpEly13pqKsaJirmhpfctGHHngO33XXPy+6vr5yRFJlCxcdnVu6MSnjME8eJ7s7oFKXOOOeCS+TKj8rzuHV00a3Dp2VrxjZPeo2WOZhuf+vYtm3btm3btm3btt3DAy2HDh06dOjQoUOHDpteLC0tLS0tLS0tLS0jIyMjIyMjIyMj48iRI0eOHDly5MiRo9JjORRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFUQKBQCAQCAQCgUAgEAgEAoFAIBAIhD6468GDin0RiUQikUgkEolEIpFIJBKJRCKRSPRwffglBKBm1xHsABvyYG3KekJZb80qyzpT3s8Gv+wXgk97MfWSXi70Su5V+7Xgeq+f6o0FvZnc6u3gTu/mVjduTVSrTr0GjW1q0GZatGrTrVeffgMGDXckdpQx4yZMdYY5C5asWLPhkSeeeeFV36xf3wUffOrn8+5Xvvvp9/G//dwxErhstjXCHvsciBAvsck1mkq6TNly5Ss8Dp/l3DESemzSK1xzY47wCP1WTmBHRCiKiGhFNpEwTMMUEiIiIhRF9GpyvTdPJUZEbCrspgprRMtGNBPRiHqNWNCogihRokSx2Ww2m8PhcDhH3FW6k4q7qbypuE3FbSougbe+xC+QEJ2OZtf5GRIURcRZ6QY0TdM0TdM0TdM0TdMMwzAMwzAMwzAMwzDMse3oOpEdERGhSEmES65EuBPBzcPLxy8QoVSZ8ogINWrVqdegUbdeffoNGDQcYdSYcROmIsyYNWc+him4bLY1IqIpWao06TJkypItR25CtCC2cKIoMXo4OtrLp3qV62721oL9XnD9wUPFaAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARERERERERERERERERERERERERERERERERERERERERERERERERERHxOPjYk4TqzJUQERE9kVxyJSEiIiK4eXj5+AUi1KhVp16DxgjNWrRq061Xn34DBg1HmIqI6Gw2Z95CQnQlWrPhkSeeebG+miG4bLY1wh77HIiIiIiIiJM6dFCX4I4Ro8aMm4hhCqnSZcqWqzDOSgZPCCGEEEIIIYQQQgghhBBCCCGEEEIIIYTwYIwxxhhjjDHGGGOMMcYYY4wxxorBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANT/WPI8z/M8z/M8z/M8f4SDpc2FzYXNhc2FzYXNhc2FzYXNhc2FzYWzizVEURRFURRFUdRoNBqNRqPRaDQarVar1Wq1Wq1Wq5UkSZIkSZIkSZJlWZZlWZZlWT5OHuCd3ckf1OXkzMODNS2TXix3Jqm9fKqzoXPBvAWLliy3N7d9BoZGxia9W7v3uO+Bp5574aVXXnvblWZWu5at27DZd9EHn3xZv83HlA3TMA3TMA3TMA3TMA3T4R4P+/hb18NpL9P/evoGhkbGJlatr5vzURsxXN660+Pp6cEspx8cxN2m/4Q9TX/Le5mu9WK5M1Sz5sxbsGjJcq/Uc9W1XueGm26316Z9BoZGxia9yz33PehTnnvhpVdee2ulq7qWrduw2a2uuxPtOei76INPvvjW7+X+DH6vf+cha0T0UHbYEUcdc7xnJUZERIRLUfcozgSH5yARERERERERERERERERERERERERERERERERERERERERERERERERW+6KUhRFURRFURRFURRFqb5dqg2aiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIhUVVVVVVVVVVVVVdW1G49Op9PpdPYwhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQghJkiRJkiRJkiRJkoiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiEiWZVmWZVmWZVmWZa4Hs/jyY4/3RmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZl4ezbRP7vb7NPcZz73w0iuvffbV9+P/4vkbzOc9pZ6iKIqiKIqiKMpabv21hU/WWeYQK/+jaHjh6D8yuvUvZd6Ew7T/4cw39h+BPY/5l5/bw1H+PreXk/x5bh8zfDzt5+7h25YDjywuBx+59+Dk87+GLuuss8wppplm680bU9RYfvFPGnRpMcUSq3SYZkiPBi0WWXsx/Pk017jMWc5zg7v+nUnmmGKGYMg6q9SY5A4tOmwwpMYqidaTa2v0WGKRitm5P51hdv7zVd8r/1fnOc1NznOB+fo/cuF7cz54liWW2QmXHp1zvlYxQoNRKuZqX5uhos4OFWdmtNbfcmVOZreXHms139pijcGsB+defPU0FadZY73qZYHa5zZq3+72rXtcZrTGH59myJCqg65dmGs51+WdTVo0Z721SY1eqzfqDGk9f2uDRZpzHlTanT58ekwvVqv/cGWm/98UJ4bcqYqXBYb/eyuvfm63TZvX859rvf5p/wc=) format("woff2"); }
+:root {
+  --felt: #0e4438; --felt-deep: #09332a; --line: #2f6a5b;
+  --cream: #f6ead0; --muted: #b5cdbf;
+  --red: #c4301d; --gold: #e6ab33; --ink: #16231f;
+  --display: Wheel, Rockwell, Georgia, serif;
+  --body: "PingFang HK", "Microsoft JhengHei", "Noto Sans HK", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; background: var(--felt); color: var(--cream); font: 16px/1.5 var(--body); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; min-height: 44px; border-radius: 6px; border: 1px solid var(--line); background: transparent; padding: 0 14px; }
+button:hover:not(:disabled) { border-color: var(--cream); }
+button:disabled { cursor: not-allowed; opacity: .5; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 470px; min-height: 100vh; }
+.app.solo { grid-template-columns: minmax(0, 1fr); height: 100vh; height: 100dvh; min-height: 0; }
+.stage { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 0; max-height: 100vh; container-type: inline-size; }
+.bar { padding: 12px 16px; }
+.bar { display: flex; align-items: center; gap: 8px; }
+h1 { font: 400 28px/1.2 var(--display); margin: 0 auto 0 0; }
+/* The wheel follows the window's width: a third wider than it, so the top quarter shows.
+   In a short window it shrinks until whole amounts fit, but never below the window's width. */
+.wheel-wrap { position: relative; flex: 0 1 52cqw; min-height: 120px; container-type: size; overflow: hidden; }
+.wheel { --d: max(100cqw, min(133.4cqw, 256cqh)); position: absolute; left: 50%; top: 0; width: var(--d); transform: translateX(-50%); }
+.pointer svg, #rotor { width: 100%; height: 100%; display: block; }
+.disc { margin-top: 4.05%; aspect-ratio: 1; cursor: pointer; }
+#rotor { will-change: transform; border-radius: 50%; } /* painted once as a bitmap; the GPU only turns it */
+.pointer { position: absolute; left: 50%; top: 0; width: 3%; transform: translateX(-50%); z-index: 1; }
+.pointer svg { will-change: transform; transform-origin: 50% 36%; overflow: visible; }
+#spin { align-self: center; min-width: 220px; min-height: 64px; flex: none; margin: 14px 0 0; border: 0; background: var(--gold); color: var(--ink); font: 400 28px/1 var(--display); }
+#spin:hover:not(:disabled) { background: #f5c258; }
+#spin:active:not(:disabled) { background: #cf9526; }
+#note { flex: none; min-height: 40px; margin: 8px 16px 12px; text-align: center; color: var(--muted); }
+#note.win { font: 400 clamp(20px, 2.4cqw, 30px)/40px var(--display); color: var(--cream); overflow-wrap: anywhere; }
+@container (min-width: 700px) { .bar { position: absolute; inset: 0 0 auto; z-index: 2; padding: 20px 24px; pointer-events: none; } .bar button { pointer-events: auto; } }
+
+.panel { background: var(--felt-deep); padding: 24px; max-height: 100vh; overflow: auto; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+h2 { font: 400 18px/1.3 var(--display); margin: 0; }
+.hint { margin: 4px 0 16px; font-size: 14px; color: var(--muted); }
+.row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 54px 58px 46px 44px; gap: 6px; align-items: center; margin-bottom: 6px; }
+.head { font-size: 13px; color: var(--muted); }
+.row input { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--felt); padding: 0 10px; }
+.row input::placeholder { color: var(--muted); }
+.row select { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; color: transparent; appearance: none; cursor: pointer; }
+.row select option { color: #000; background: #fff; }
+.row input[aria-invalid="true"] { border-color: #ff9a85; }
+.num, .pct { font-variant-numeric: tabular-nums; }
+.pct { font-size: 13px; text-align: right; color: var(--muted); }
+.row.off .name { text-decoration: line-through; color: var(--muted); }
+.del { padding: 0; font-size: 20px; }
+#add, #reset { width: 100%; margin-top: 6px; }
+#add { border-style: dashed; }
+.history-head { display: flex; align-items: center; justify-content: space-between; margin-top: 32px; min-height: 44px; }
+#history { list-style: none; margin: 4px 0 0; padding: 0; }
+#history li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+#history time { color: var(--muted); font-size: 14px; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .panel { max-height: none; padding: 20px 16px; }
+}
+@media (max-width: 420px) {
+  h1 { font-size: 19px; }
+  .bar button { padding: 0 8px; font-size: 14px; white-space: nowrap; }
+  .row { grid-template-columns: 40px minmax(0, 1fr) 44px 48px 40px; gap: 4px; }
+  .row select { width: 40px; }
+  .pct { display: none; }
+  .row input { padding: 0 7px; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <main class="stage">
+    <div class="bar">
+      <h1>Lucky Wheel</h1>
+      <button id="sound" type="button"></button>
+    </div>
+    <div class="wheel-wrap"><div class="wheel">
+      <div class="pointer" aria-hidden="true">
+        <svg id="flap" viewBox="0 -14 60 94"><path d="M30 78 6 24a26 26 0 1 1 48 0Z" fill="#f6ead0" stroke="#16231f" stroke-width="4"/><circle cx="30" cy="20" r="7" fill="#16231f"/></svg>
+      </div>
+      <div class="disc"><canvas id="rotor" role="img" aria-label="Lucky Wheel, zoomed in on the wedges near the pointer"></canvas></div>
+    </div></div>
+    <button id="spin" type="button">Spin</button>
+    <p id="note" role="status"></p>
+  </main>
+
+  <aside class="panel" id="panel" hidden>
+    <fieldset id="editor">
+      <h2>Prizes</h2>
+      <p class="hint">A higher weight makes a wider wedge and better odds. Leave quantity blank for unlimited. Paste several lines to add several prizes.</p>
+      <div class="row head" aria-hidden="true"><span>Color</span><span>Name</span><span>Weight</span><span>Qty</span><span class="pct">Odds</span><span></span></div>
+      <div id="rows"></div>
+      <button id="add" type="button">Add prize</button>
+      <button id="reset" type="button">Restore default wheel</button>
+      <div class="history-head"><h2>History</h2><button id="clear" type="button">Clear</button></div>
+      <ol id="history"></ol>
+    </fieldset>
+  </aside>
+</div>
+
+<script>
+"use strict";
+const KEY = "wheel-of-fortune.v2", OLD_KEY = "wheel-of-fortune.v1";
+const MAX_PRIZES = 60, MAX_HISTORY = 200, MAX_NUMBER = 9999, RIM = 497, HUB = 196;
+// name, wedge colour, letter shadow, letter colour, glitter
+const PALETTE = {
+  blue: ["Blue", "#3bbaff", "#066eae"], green: ["Green", "#3cb878", "#157c64"], yellow: ["Yellow", "#fff200", "#c49e20"],
+  red: ["Red", "#ff0000", "#8b0000"], orange: ["Orange", "#ff6a0e", "#bf2c00"], purple: ["Purple", "#ab79db", "#784ba1"],
+  pink: ["Pink", "#f6999e", "#d1535b"], white: ["White", "#e9e9dd", "#a9a99c"], black: ["Black", "#000000", "#000000", "#fff"],
+  cyan: ["Cyan", "#73fafa", "#2aa5a5"], glitterBlue: ["Glitter blue", "#55b9ee", "#bfeaff", "#000", true], glitterGreen: ["Glitter green", "#55d62b", "#237a0c", "#000", true],
+};
+const CYCLE = ["blue", "green", "yellow", "red", "orange", "purple", "pink"];
+// Clockwise from the top. A normal wedge weighs 3, so the three slivers around ONE MILLION fill one wedge.
+const SAMPLE = [
+  ["$2500", "glitterBlue"], ["$500 WILD", "green"], ["$600", "yellow"], ["$700", "red"], ["$600", "blue"], ["$650", "orange"],
+  ["$500", "purple"], ["$700", "yellow"], ["BANKRUPT", "black", 1], ["ONE MILLION", "glitterGreen", 1], ["BANKRUPT", "black", 1],
+  ["$600", "red"], ["$550", "blue"], ["$500", "green"], ["$600", "pink"], ["BANKRUPT", "black"], ["$650", "purple"], ["FREE PLAY", "cyan"],
+  ["$700", "blue"], ["LOSE A TURN", "white"], ["$800", "red"], ["$500", "purple"], ["$650", "pink"], ["$500", "green"], ["$900", "orange"], ["BANKRUPT", "black"],
+];
+const OLD_SAMPLE = "頭獎,安慰獎,二獎,多謝參與,三獎,再抽一次";
+const $ = id => document.getElementById(id);
+
+let state = load(), slices = [], rotation = 0, spinning = false, audio = null;
+
+/* ---------- data ---------- */
+// Weight: any number from 0. Quantity: whole number, or null for unlimited.
+// Both return undefined when the text is not usable.
+function parseWeight(v) {
+  const n = String(v).trim() === "" ? NaN : Number(v);
+  return n >= 0 && n <= MAX_NUMBER ? n : undefined;
+}
+function parseQty(v) {
+  if (v === null || String(v).trim() === "") return null;
+  const n = Number(v);
+  return Number.isInteger(n) && n >= 0 && n <= MAX_NUMBER ? n : undefined;
+}
+// Saved null means unlimited; anything unreadable becomes 0 so a limited prize is never given away without limit.
+function loadQty(v) {
+  const n = parseQty(v);
+  return n === undefined ? 0 : n;
+}
+function sample() {
+  return { prizes: SAMPLE.map(([name, colour, weight = 3]) => ({ name, colour, weight, qty: null })), history: [], sound: true };
+}
+// Give prizes without a colour one that differs from both neighbours.
+function fillColours(prizes) {
+  prizes.forEach((p, i) => {
+    if (Object.hasOwn(PALETTE, p.colour)) return;
+    const near = [prizes.at(i - 1).colour, prizes[(i + 1) % prizes.length].colour];
+    p.colour = [...CYCLE.slice(i % 7), ...CYCLE].find(c => !near.includes(c));
+  });
+  return prizes;
+}
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY));
+    // Nobody edited the first version's placeholder names: move them to the new wheel.
+    if (Array.isArray(d?.prizes) && d.prizes.map(p => p?.name).join() === OLD_SAMPLE) d.prizes = sample().prizes;
+    if (!d || !Array.isArray(d.prizes)) return sample();
+    return {
+      prizes: fillColours(d.prizes.filter(p => p && typeof p === "object").slice(0, MAX_PRIZES).map(p => ({
+        name: String(p.name ?? "").slice(0, 60), weight: parseWeight(p.weight) ?? 0, qty: loadQty(p.qty), colour: p.colour }))),
+      history: (Array.isArray(d.history) ? d.history : []).filter(h => h && Number.isFinite(h.at)).slice(0, MAX_HISTORY)
+        .map(h => ({ name: String(h.name), at: h.at })),
+      sound: d.sound !== false,
+    };
+  } catch { return sample(); }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+  catch { $("note").textContent = "This browser is blocking storage, so changes will be lost on refresh."; return false; }
+}
+const label = p => p.name.trim() || "Unnamed";
+const active = p => p.weight > 0 && p.qty !== 0;
+
+/* ---------- draw ---------- */
+function buildSlices(prizes) {
+  const live = prizes.filter(active), total = live.reduce((s, p) => s + p.weight, 0);
+  let at = 0;
+  return live.map((prize, i) => {
+    const start = at, size = prize.weight / total * 360;
+    at += size;
+    return { prize, start, size };
+  });
+}
+function random() { // uniform in [0, 1), 53 bits
+  const [a, b] = crypto.getRandomValues(new Uint32Array(2));
+  return ((a >>> 5) * 67108864 + (b >>> 6)) / 9007199254740992;
+}
+function pick(list) {
+  const angle = random() * 360;
+  return list.find(s => angle < s.start + s.size) || list[list.length - 1];
+}
+function sliceAt(list, rot) { // slice under the pointer at 12 o'clock
+  const angle = ((-rot % 360) + 360) % 360;
+  return list.find(s => angle < s.start + s.size) || list[list.length - 1];
+}
+
+/* ---------- render ---------- */
+function turn(deg) { rotation = deg; $("rotor").style.transform = `rotate(${deg}deg)`; }
+
+const PLAIN = '"PingFang HK", "Microsoft JhengHei", "Noto Sans HK", sans-serif', FACE = "Wheel, " + PLAIN;
+const pen = $("rotor").getContext("2d"); // units: the wheel is 1000 across, centred on 0,0
+const splitter = new Intl.Segmenter("en", { granularity: "grapheme" });
+const letters = text => [...splitter.segment(text)].map(s => s.segment);
+
+// Draw text stretched to fill a box centred at radius r on the wedge's middle line.
+function stamp(text, r, w, h, style, shade, most = 1.6) {
+  pen.save();
+  pen.font = `${style.italic ? "italic " : ""}900 100px ${FACE}`;
+  pen.textAlign = "left"; pen.textBaseline = "alphabetic"; pen.lineJoin = "round";
+  const m = pen.measureText(text), inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+  if (inkW > 0 && inkH > 0) {
+    const sy = h / Math.max(inkH, 66), sx = Math.min(w / inkW, sy * (/[^\x00-\xff]/.test(text) ? 1.15 : most)), sv = Math.min(sy, sx * 2.2);
+    const x = (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2, y = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+    const put = (dx, dy, fill, stroke) => {
+      pen.save();
+      pen.translate(dx, dy - r); pen.scale(sx, sv);
+      if (stroke) { pen.strokeStyle = stroke; pen.lineWidth = style.line / sy; pen.strokeText(text, x, y); }
+      pen.fillStyle = fill; pen.fillText(text, x, y);
+      pen.restore();
+    };
+    if (shade) put(-h * .1, h * .07, shade);
+    put(0, 0, style.fill, style.stroke);
+  }
+  pen.restore();
+}
+// Stack rows from the rim towards the hub, each as wide as the wedge allows there.
+function stack(rows, size, ink, shade, from = RIM - 14) {
+  const weight = s => s === " " ? .35 : s === "$" ? .62 : [...s].length > 1 && /^[\x00-\xff]+$/.test(s) ? .5 : 1;
+  const unit = Math.min(66, (from - HUB - 10) / rows.reduce((n, s) => n + weight(s), 0));
+  let top = from;
+  for (const s of rows) {
+    const h = unit * weight(s), r = top - h / 2, chord = 2 * r * Math.tan(Math.min(size, 40) * Math.PI / 360);
+    top -= h;
+    if (s !== " ") stamp(s, r, Math.min(chord * (s === "$" ? .34 : .68), 110), h * .88, { fill: ink, stroke: shade && "#fff", line: 1.2 }, shade, [...s].length > 1 ? 3 : 1.6);
+  }
+}
+function card(w, h, radius, fill, stroke, line, dash = []) {
+  pen.beginPath(); pen.roundRect(-w / 2, -h / 2, w, h, radius);
+  if (fill) { pen.fillStyle = fill; pen.fill(); }
+  pen.setLineDash(dash); pen.strokeStyle = stroke; pen.lineWidth = line; pen.stroke();
+}
+function drawName(text, size, ink, shade) {
+  const wide = 2 * RIM * Math.sin(Math.min(size, 40) * Math.PI / 360), key = text.toUpperCase();
+  if (size < 8) shade = null; // no room for a shadow
+  if (key === "LOSE A TURN") {
+    stamp("LOSE", RIM - 30, wide * .74, 28, { fill: ink }, shade, 3);
+    stamp("A", RIM - 68, wide * .25, 24, { fill: ink }, shade);
+    return stack([..."TURN"], size, ink, shade, RIM - 90);
+  }
+  if (key === "ONE MILLION") return stack(["ONE", ..."MILLION"], size, ink, shade);
+  if (key === "FREE PLAY" && size >= 8) {
+    stamp("PLAY", RIM - 92, wide * .56, 50, { fill: "#d9dde3", stroke: "#444", line: 5 }, "#6b7078", 3);
+    return stamp("Free", RIM - 40, wide * .66, 46, { fill: "#fff200", stroke: "#000", line: 7, italic: true }, null, 3);
+  }
+  if (key === "$500 WILD" && size >= 8) {
+    stack(["0", "0"], size, ink, shade, RIM - 146);
+    const w = wide * .66;
+    pen.save();
+    pen.translate(0, -(RIM - 78)); pen.rotate(4 * Math.PI / 180);
+    card(w, 120, 12, "#d6128c", "#8c0a5b", 2);
+    card(w - 12, 108, 8, null, "#fff", 1.5, [5, 2]);
+    stamp("WILD", 0, w * .8, 42, { fill: "#c3e04a" }, "#7d0a52", 3);
+    return pen.restore();
+  }
+  const rows = letters(text);
+  if (rows.length <= 12) return stack(rows, size, ink, shade);
+  // Long names run along the radius instead, in the narrower text face.
+  pen.save();
+  pen.rotate(-Math.PI / 2);
+  pen.font = `900 100px ${PLAIN}`;
+  const room = RIM - HUB - 32, fit = Math.min(44, 2 * 300 * Math.tan(Math.min(size, 40) * Math.PI / 360) * .7);
+  const width = () => pen.measureText(shown).width / 100;
+  let shown = text;
+  const px = Math.min(fit, Math.max(16, room / width()));
+  while (width() * px > room && rows.length > 1) { rows.pop(); shown = rows.join("").trimEnd() + "…"; }
+  pen.translate(HUB + 14, 0); pen.scale(px / 100, px / 100);
+  pen.textAlign = "left"; pen.textBaseline = "middle"; pen.fillStyle = ink;
+  pen.fillText(shown, 0, 0);
+  pen.restore();
+}
+function glitter() { // fixed seed, so the specks stay put between redraws
+  let seed = 77;
+  const next = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 5000; i++) {
+    pen.fillStyle = i % 2 ? "#fff" : "#003a5c";
+    pen.globalAlpha = .15 + next() * .4;
+    pen.beginPath(); pen.arc((next() - .5) * 140, -(HUB + next() * (RIM - HUB)), .5 + next() * .8, 0, 7); pen.fill();
+  }
+  pen.globalAlpha = 1;
+}
+function paint() {
+  const canvas = $("rotor"), px = Math.min(4096, Math.round(canvas.clientWidth * devicePixelRatio)) || 1000;
+  canvas.width = canvas.height = px; // also clears it
+  pen.setTransform(px / 1000, 0, 0, px / 1000, px / 2, px / 2);
+  const disc = (r, fill) => { pen.fillStyle = fill; pen.beginPath(); pen.arc(0, 0, r, 0, 7); pen.fill(); };
+  disc(RIM, "#1d6b58");
+  for (const s of slices) {
+    const [, fill, shade, ink = "#000", shiny] = PALETTE[s.prize.colour], half = s.size * Math.PI / 360;
+    pen.save();
+    pen.rotate((s.start + s.size / 2) * Math.PI / 180); // the wedge's middle now points up
+    pen.beginPath();
+    if (slices.length > 1) pen.moveTo(0, 0);
+    pen.arc(0, 0, RIM, -Math.PI / 2 - half, -Math.PI / 2 + half);
+    pen.closePath();
+    pen.fillStyle = pen.strokeStyle = fill; pen.lineWidth = .6;
+    pen.fill();
+    if (slices.length > 1) pen.stroke(); // hides hairline gaps
+    if (shiny) { pen.save(); pen.clip(); glitter(); pen.restore(); }
+    if (s.size >= 1.5) drawName(label(s.prize), s.size, ink, ink === "#000" ? shade : null); // thinner is unreadable; the result still names it
+    pen.restore();
+  }
+  disc(HUB, "#2b9377");
+}
+function drawWheel() {
+  slices = buildSlices(state.prizes);
+  paint();
+  $("spin").disabled = spinning || !slices.length;
+  $("note").className = "";
+  $("note").textContent = slices.length ? "" : "There is nothing to spin for. Add a prize, or set a weight and quantity above 0.";
+}
+function updateOdds() {
+  const total = state.prizes.filter(active).reduce((s, p) => s + p.weight, 0);
+  [...$("rows").children].forEach((row, i) => {
+    const p = state.prizes[i], on = active(p);
+    row.classList.toggle("off", !on);
+    row.querySelector(".pct").textContent = on ? (p.weight / total * 100).toFixed(1) + "%" : "0%";
+  });
+}
+function changed() { drawWheel(); updateOdds(); save(); }
+function field(p, key, name, parse) {
+  const el = document.createElement("input");
+  el.setAttribute("aria-label", name);
+  el.value = p[key] ?? "";
+  if (!parse) {
+    el.className = "name";
+    el.maxLength = 60; el.placeholder = "Prize name";
+    el.oninput = () => { p.name = el.value; changed(); };
+    el.onpaste = e => {
+      const lines = e.clipboardData.getData("text").split(/\r?\n/).map(s => s.trim().slice(0, 60)).filter(Boolean);
+      if (lines.length < 2) return;
+      e.preventDefault();
+      const at = state.prizes.indexOf(p), extra = lines.map(n => ({ name: n, weight: p.weight || 1, qty: null }));
+      state.prizes.splice(p.name.trim() ? at + 1 : at, p.name.trim() ? 0 : 1, ...extra);
+      const dropped = state.prizes.splice(MAX_PRIZES).length;
+      fillColours(state.prizes);
+      drawRows(); changed();
+      if (dropped) $("note").textContent = `The limit is ${MAX_PRIZES} prizes, so the last ${dropped} did not fit.`;
+    };
+    return el;
+  }
+  el.className = "num"; el.inputMode = key === "qty" ? "numeric" : "decimal";
+  if (key === "qty") el.placeholder = "∞";
+  el.oninput = () => {
+    const v = parse(el.value);
+    el.setAttribute("aria-invalid", v === undefined);
+    if (v !== undefined) { p[key] = v; changed(); }
+  };
+  el.onblur = () => { el.value = p[key] ?? ""; el.removeAttribute("aria-invalid"); };
+  return el;
+}
+function colourPicker(p) {
+  const el = document.createElement("select");
+  el.setAttribute("aria-label", "Color");
+  for (const id in PALETTE) el.add(new Option(PALETTE[id][0], id, false, id === p.colour));
+  const show = () => { el.style.background = PALETTE[p.colour][1]; el.title = PALETTE[p.colour][0]; };
+  el.onchange = () => { p.colour = el.value; show(); changed(); };
+  show();
+  return el;
+}
+function drawRows() {
+  $("rows").replaceChildren(...state.prizes.map(p => {
+    const row = document.createElement("div"), pct = document.createElement("span"), del = document.createElement("button");
+    row.className = "row"; pct.className = "pct"; del.className = "del";
+    del.type = "button"; del.textContent = "×"; del.setAttribute("aria-label", "Delete " + label(p));
+    del.onclick = () => { state.prizes.splice(state.prizes.indexOf(p), 1); drawRows(); changed(); $("add").focus(); };
+    row.append(colourPicker(p), field(p, "name", "Prize name"), field(p, "weight", "Weight", parseWeight), field(p, "qty", "Quantity, blank for unlimited", parseQty), pct, del);
+    return row;
+  }));
+  $("add").disabled = state.prizes.length >= MAX_PRIZES;
+  updateOdds();
+}
+function drawHistory() {
+  $("clear").hidden = !state.history.length;
+  $("history").replaceChildren(...(state.history.length ? state.history : [null]).map(h => {
+    const li = document.createElement("li"), name = document.createElement("span");
+    name.textContent = h ? h.name : "No spins yet";
+    li.append(name);
+    if (h) {
+      const t = document.createElement("time"), d = new Date(h.at);
+      t.dateTime = d.toISOString();
+      t.textContent = d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      li.append(t);
+    }
+    return li;
+  }));
+}
+function drawToggles() {
+  $("sound").textContent = state.sound ? "Sound: on" : "Sound: off";
+}
+
+/* ---------- sound ---------- */
+function beep(freq, length, volume, delay = 0) {
+  if (!state.sound || !audio) return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + delay;
+  o.type = "triangle"; o.frequency.value = freq;
+  g.gain.setValueAtTime(volume, t); g.gain.exponentialRampToValueAtTime(.001, t + length);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + length);
+}
+function unlockAudio() {
+  if (!state.sound) return;
+  try { audio ??= new AudioContext(); audio.resume().catch(() => {}); } catch { audio = null; } // no audio device: play silently
+}
+
+/* ---------- spin ---------- */
+// A push, then friction. Peak speed stays under half a wedge per 60 Hz frame:
+// any faster and the eye sees wedges flicker instead of a wheel turning.
+const PUSH = .6, COAST = 7, DRAG = 1.6, TURNS = 2;
+function travelled(t) { // seconds -> share of the whole turn, 0 to 1
+  const coast = COAST / (DRAG + 1), whole = PUSH / 2 + coast;
+  if (t < PUSH) return t * t / (2 * PUSH) / whole;
+  return (PUSH / 2 + coast * (1 - (1 - Math.min(1, (t - PUSH) / COAST)) ** (DRAG + 1))) / whole;
+}
+function spin() {
+  if (spinning) return;
+  drawWheel();
+  if (!slices.length) return;
+  spinning = true;
+  $("spin").disabled = $("editor").disabled = true;
+  unlockAudio();
+
+  const won = pick(slices);
+  // Stop anywhere inside the winning slice, but clear of its edges so the result is never in doubt.
+  const stop = won.start + won.size * (.08 + random() * .84);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const from = rotation % 360, to = from + (((-stop - from) % 360) + 360) % 360 + (calm ? 0 : 360 * TURNS);
+  const seconds = calm ? .3 : PUSH + COAST, at = t => from + (to - from) * (calm ? t / seconds : travelled(t));
+  // The browser's compositor plays this, so page work cannot make the wheel stutter.
+  const steps = calm ? 1 : 240;
+  const motion = $("rotor").animate(
+    Array.from({ length: steps + 1 }, (_, i) => ({ transform: `rotate(${at(seconds * i / steps)}deg)` })),
+    { duration: seconds * 1000, fill: "forwards" });
+  let last = sliceAt(slices, from), flap = 0, before = 0, done = false;
+
+  const finish = () => {
+    if (done) return;
+    done = true;
+    turn(((to % 360) + 360) % 360);
+    motion.cancel();
+    $("flap").style.transform = "";
+    settle(won.prize);
+  };
+  const follow = () => { // pointer and ticks only; the wheel does not wait for this
+    if (done) return;
+    const t = Math.min(seconds, (motion.currentTime ?? 0) / 1000), here = sliceAt(slices, at(t));
+    if (here !== last) { last = here; flap = 1; beep(1100, .04, .12); }
+    flap *= .82 ** ((t - before) * 60);
+    before = t;
+    if (!calm) $("flap").style.transform = `rotate(${-22 * flap}deg)`;
+    requestAnimationFrame(follow);
+  };
+  requestAnimationFrame(follow);
+  motion.onfinish = finish;
+  setTimeout(finish, seconds * 1000 + 250); // animation events can pause in background tabs
+}
+function settle(prize) {
+  if (prize.qty !== null) prize.qty--;
+  state.history.unshift({ name: label(prize), at: Date.now() });
+  state.history.length = Math.min(state.history.length, MAX_HISTORY);
+  spinning = false;
+  $("editor").disabled = false;
+  $("spin").disabled = !state.prizes.some(active); // a sold-out wedge stays on show until the next spin
+  save(); drawRows(); drawHistory();
+  [523, 659, 784, 1047].forEach((f, i) => beep(f, .35, .18, i * .11));
+  const left = prize.qty === null ? "" : prize.qty ? ` · ${prize.qty} left` : " · that was the last one";
+  $("note").textContent = label(prize) + left;
+  $("note").className = "win";
+  if (document.activeElement === document.body) $("spin").focus({ preventScroll: true }); // disabling it dropped keyboard focus
+}
+
+/* ---------- events ---------- */
+$("spin").onclick = spin;
+document.querySelector(".disc").onclick = spin; // shortcut; the button is the keyboard path
+$("add").onclick = () => {
+  state.prizes.push({ name: "", weight: state.prizes.at(-1)?.weight || 1, qty: null });
+  fillColours(state.prizes);
+  drawRows(); changed();
+  $("rows").lastElementChild.querySelector(".name").focus();
+};
+$("reset").onclick = () => {
+  if (!confirm("Replace all current prizes with the default wheel? Your history is kept.")) return;
+  state.prizes = sample().prizes;
+  drawRows(); changed(); centreFirst();
+};
+$("clear").onclick = () => { if (confirm("Clear all spin history?")) { state.history = []; save(); drawHistory(); } };
+$("sound").onclick = () => { state.sound = !state.sound; unlockAudio(); drawToggles(); save(); };
+
+function centreFirst() { if (slices.length) turn(-slices[0].size / 2); }
+
+// Settings are out of sight; open wheel-game.html?settings to edit the prizes.
+const editing = new URLSearchParams(location.search).has("settings");
+$("panel").hidden = !editing;
+$("app").classList.toggle("solo", !editing);
+drawToggles(); drawRows(); drawHistory(); drawWheel(); centreFirst();
+// Keep the bitmap sharp when the wheel changes size.
+new ResizeObserver(() => { if ($("rotor").width !== Math.min(4096, Math.round($("rotor").clientWidth * devicePixelRatio))) paint(); }).observe($("rotor"));
+// Letters are measured to fit, so draw again once the embedded font is ready.
+document.fonts.load("900 100px Wheel", "$0A").then(() => { if (!spinning) drawWheel(); }).catch(() => {});
+</script>
+</body>
+</html>

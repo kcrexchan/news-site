@@ -16,6 +16,7 @@ const games = [
   { name: 'Blackjack', emoji: '🎰', route: '/blackjack-game', accent: '#d4af37' },
   { name: 'Slot Machine', emoji: '💰', route: '/slots-game', accent: '#c8a951' },
   { name: 'Floppy Bird', emoji: '🐦', route: '/flappy-bird', accent: '#f97316' },
+  { name: 'Lucky Wheel', emoji: '🎡', route: '/wheel', accent: '#e6ab33' },
 ];
 
 export default function Games() {
