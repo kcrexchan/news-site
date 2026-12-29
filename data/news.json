@@ -1,26 +1,33 @@
 {
-  "summary": "InclusionAI released the Ling-3.3-flash multimodal MoE and a compact 1.75 GB Uni-Merge checkpoint, while OpenMOSS open-sourced ETA-RL-27B, a 27B embodied robot agent fine-tuned from Qwen3.8-27B. Together they show open-weight releases spanning frontier-scale multimodal MoE down to edge-sized merged checkpoints.",
+  "summary": "llama.cpp b13733 adds opt-in BF16 activations, speeding DGX Spark prompt reading up to 54% for Llama and Qwen 3.5/4 models. Elsewhere, a 763B DeepSeek V4.1 Flash was served across three DGX Sparks without a switch, Shotcut added a local llama.cpp AI assistant, and a test showed llama-server JSON-schema bounds are silently ignored.",
   "details": [
     {
-      "title": "InclusionAI releases Ling-3.3-flash, a 560B multimodal MoE with 25B active parameters",
-      "date": "2026-12-26",
-      "description": "Ling-3.3-flash is an open-weight MIT multimodal MoE with 560B total parameters, 25B active per token, 512 routed experts and a 1M-token context for text, image and video. It scored 41 on the Artificial Analysis Intelligence Index v5.1.1, 39.0% on Terminal-Bench-Science 0.1 and 78.7 on AutomationBench-AA.",
-      "url": "https://af.net/realtime/inclusionai-releases-560b-parameter-multimodal-model-ling-3-3-flash-under-mit-license/",
-      "source": "AF.NET"
+      "title": "llama.cpp b13733 adds BF16 activations, lifting DGX Spark prompt speed up to 54%",
+      "date": "2026-12-27",
+      "description": "Build b13733 adds the opt-in --act-type bf16 switch; the default stays 32-bit. On an Nvidia DGX Spark, prompt reading was measured 20% to 54% faster across five models with generation speed flat, while an RTX 5090 saw 1% to 8%. It works only on CUDA, for Llama and Qwen 3.5/4 model families.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13733",
+      "source": "GitHub / llama.cpp"
     },
     {
-      "title": "OpenMOSS open-sources ETA-RL-27B, a 27B embodied robot agent",
-      "date": "2026-12-25",
-      "description": "ETA-RL-27B is an open-weight Apache-2.0 multimodal embodied agent fine-tuned from Qwen3.8-27B using end-to-end verifiable reinforcement learning without human demonstrations, with a 262k context window. It reported 79.27% on 438-task Full-Bench simulation, 76.00% on out-of-distribution VLABench and 86.92% on LIBERO-Std.",
-      "url": "https://af.net/realtime/openmoss-releases-open-weight-27b-embodied-agent-eta-rl-27b/",
-      "source": "AF.NET"
+      "title": "Three DGX Sparks serve 763B DeepSeek V4.1 Flash with no switch or requantizing",
+      "date": "2026-12-27",
+      "description": "DeepSeek-V4.1-Flash-1214 is a 763B-parameter open model whose weights do not fit one 128 GiB DGX Spark. It was served across three Sparks cabled in a triangle with no switch at native precision, leaving the 196B lookup table on SSD. The recipe's TP3 run measured 87.5 tok/s decode; a smoke test hit 68.7 tok/s.",
+      "url": "https://zenn.dev/st_little/articles/run-deepseek-v4-1-flash-1214-on-three-sparks",
+      "source": "Zenn / st_little"
     },
     {
-      "title": "InclusionAI releases a 1.75 GB Uni-Merge Qwen3.5-0.8B checkpoint",
-      "date": "2026-12-25",
-      "description": "Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1 consolidates 16 general and specialist checkpoints into a 1.75 GB bfloat16 checkpoint via ModuleFit under Apache-2.0. It also fixes an infinite thinking delimiter loop in the base 0.8B model, making it a candidate for very small local and edge deployments.",
-      "url": "https://af.net/realtime/inclusionai-releases-1-75-gb-uni-merge-checkpoint-and-ling-3-3-flash-multimodal-weights/",
-      "source": "AF.NET"
+      "title": "Shotcut alpha adds an optional local AI assistant powered by llama.cpp",
+      "date": "2026-12-27",
+      "description": "Shotcut alpha 26.12.26, a preview of version 27.1, adds a Vulkan GPU pipeline and Coproducer, an assistant panel whose AI chat can run on a local model through llama.cpp. The AI stays off until configured; the default model download is 1.28 GB, up to 16.46 GB for the largest, and Windows ships the model server built in.",
+      "url": "https://forum.shotcut.org/t/try-out-alpha-version-26-12-26-a-preview-of-27-1/52454",
+      "source": "Shotcut forum"
+    },
+    {
+      "title": "llama-server JSON-schema bounds are silently ignored, turning 340 into 34",
+      "date": "2026-12-28",
+      "description": "A test on 28 December found that adding a maximum of 120 to an age field turned an input of 340 into 34: valid JSON that passes the schema. Number bounds, multipleOf, uniqueItems, not and format: email were ignored in all 10 runs of Qwen2.5-7B through LM Studio's bundled llama-server, so schemas do not validate extracted values.",
+      "url": "https://qiita.com/pythonista0328/items/5169ba415b38ae6d8a54",
+      "source": "Qiita"
     }
   ]
 }
