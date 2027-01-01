@@ -1,26 +1,26 @@
 {
-  "summary": "OpenBMB open-sourced MiniCPM-o 5.5 on Dec 29 with on-device Mac/iPad and llama.cpp-omni paths, while Telegram moved its tiny CPU-only TinyASR packs to Apache 2.0. China Telecom also dropped Xing4.1-Flash open weights on Dec 30 — a 285B MoE with no hosted API yet, so self-hosting is the only route.",
+  "summary": "llama.cpp v1.3.0 shipped on Dec 31 with new model support and persistent prompt caching, while Xing4.1-Flash and LLaDA 3.0 Air Preview arrived as open-weight MoE releases on Dec 30. The new models are self-host oriented rather than small consumer-local downloads, so llama.cpp is the most immediately useful local-runtime update.",
   "details": [
     {
-      "title": "OpenBMB open-sources MiniCPM-o 5.5 (35B-A3B) with on-device Mac/iPad deployment",
-      "date": "2026-12-29",
-      "description": "Native full-duplex omni-modal agent model: 35B total, 3B active per token, 256K context. BF16 plus quantized GGUF/AWQ/GPTQ weights on Hugging Face and ModelScope, llama.cpp-omni and vLLM-Omni guides, and LES 2.0 real-time inference aimed at M4 iPad and Mac.",
-      "url": "https://github.com/OpenBMB/MiniCPM-o",
-      "source": "GitHub / OpenBMB"
+      "title": "llama.cpp v1.3.0 adds Aion, NemoChonk, GLM-5.4 and persistent prompt caching",
+      "date": "2026-12-31",
+      "description": "llama.cpp v1.3.0 adds support for Aion Instruct, Quark, Mistral NemoChonk Nano/Flash, GLM-5.4, MiniCPM-o 5.5, Granite Docling V2 and Muse Glimmer 1.5, plus disk-backed MoE caching, BF16 activations, sparse-KV offload and persistent server prompt caching with ggml v1.4.0.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+      "source": "GitHub"
     },
     {
-      "title": "Telegram moves TinyASR to Apache 2.0: 30-38 MiB INT4 on-device speech packs",
-      "date": "2026-12-29",
-      "description": "Telegram's TinyASR speech-recognition library and model files switched from GPL-3.0-or-later to Apache 2.0 on Dec 29. The 38 language packs cover 75 languages, are about 30-38 MiB each with roughly 60M parameters, INT4-quantized, and run CPU-only for offline use.",
-      "url": "https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/",
-      "source": "MarkTechPost"
-    },
-    {
-      "title": "China Telecom releases Xing4.1-Flash open weights: 285B MoE, 1M context, no hosted API",
+      "title": "Xing4.1-Flash released as a 285B-total, 17B-active open-weight MoE",
       "date": "2026-12-30",
-      "description": "Xing4.1-Flash is a 285B-parameter mixture-of-experts model (17B active) with a 1M-token context, published under Apache 2.0. There is no public hosted API or per-token price yet, so access currently means downloading the weights and running it yourself.",
-      "url": "https://llmlearner.com/models/xing4-1-flash",
-      "source": "LLMLearner"
+      "description": "China Telecom's Xing4.1-Flash is a sparse MoE with 285B total and 17B active parameters and a native 1M-token context, released under Apache 2.0 for vLLM, SGLang and vLLM-Ascend. It targets agentic coding and long-horizon agent tasks, so it is a server self-host release rather than a small local download.",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+      "source": "Hugging Face"
+    },
+    {
+      "title": "LLaDA 3.0 Air Preview released as a 124B-total, 5.5B-active MoE",
+      "date": "2026-12-30",
+      "description": "InclusionAI's LLaDA 3.0 Air Preview is a vision-language MoE based on Ling 3.2 Air with 124B total and 5.5B active parameters, a 262,144-token native context and hybrid diffusion/autoregressive decoding, released under MIT on Hugging Face.",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+      "source": "Hugging Face"
     }
   ]
 }
