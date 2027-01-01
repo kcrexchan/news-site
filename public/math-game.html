@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frog Hop Math</title>
+<style>
+  :root {
+    --water: #14595c; --ink: #17351b; --cream: #fff6dc; --pad: #9fd35f; --sun: #ffc94d;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    background: var(--water); color: var(--cream);
+    font-family: ui-rounded, 'Arial Rounded MT Bold', 'Trebuchet MS', 'Segoe UI', sans-serif;
+    -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+  button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  #stage { position: fixed; inset: 0; overflow: hidden; }
+  #water { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  #bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 52px; z-index: 5;
+    display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 12px;
+  }
+  #topics { min-height: 44px; padding: 0 12px; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
+  #progress { display: flex; gap: 6px; }
+  #progress i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--pad); }
+  #progress i.first { background: var(--pad); }
+  #progress i.later { background: var(--sun); border-color: var(--sun); }
+
+  #upper {
+    position: absolute; left: 0; right: 0; top: 52px; z-index: 2; padding: 0 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  /* fit() sets this size so the text never reaches the lily pads. */
+  #inner { display: flex; flex-direction: column; align-items: center; max-width: 1000px; }
+  #question { font-size: 1em; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; text-wrap: balance; }
+  #note { font-size: clamp(14px, .5em, 24px); line-height: 1.4; max-width: 36em; text-wrap: balance; }
+  #note p + p { margin-top: 2px; }
+  #note p:last-child { color: var(--sun); }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .72em; line-height: 1.1; margin: 0 .1em; }
+  .frac span:first-child { border-bottom: .07em solid currentColor; padding: 0 .12em; }
+  sup { font-size: .6em; line-height: 0; }
+  #stars { font-size: 1em; line-height: 1.1; color: var(--sun); letter-spacing: .08em; }
+  #stars span { color: #3f8385; }
+  #log { display: flex; align-items: center; min-height: 44px; font-size: 18px; color: inherit; text-underline-offset: 4px; }
+  #log:focus-visible { outline: 4px solid var(--sun); }
+  #after { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+  #after button { min-height: 48px; padding: 0 22px; border-radius: 10px; font-size: 19px; border: 2px solid var(--pad); }
+  #after button:first-child { background: var(--pad); color: var(--ink); }
+
+  .pad {
+    position: absolute; left: 0; top: 0; z-index: 3; color: var(--ink);
+    width: var(--size); height: var(--size);
+    transform: translate(var(--x), var(--y)) translate(-50%, -50%) scale(var(--s, 1));
+    transition: transform .34s ease-in-out, opacity .25s;
+  }
+  .pad.still { transition: none; }
+  .pad svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pad b { position: relative; top: .12em; font-size: calc(var(--size) * .34); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pad.long b { font-size: calc(var(--size) * .25); }
+  .pad small {
+    position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; width: var(--lane);
+    font-size: clamp(11px, min(2.1vh, 2.9vw), 17px); line-height: 1.15; color: var(--cream);
+  }
+  .pad.hint .leaf { fill: var(--sun); stroke: #d19a1c; }
+  .pad.sunk { --s: .78; opacity: .35; cursor: default; }
+  .pad.gone { --s: .6; opacity: 0; }
+  @media (hover: hover) { button.pad:not(:disabled):hover .leaf { fill: #b5e57a; } }
+
+  #frog {
+    position: absolute; left: 0; top: 0; z-index: 4; width: var(--frog); height: var(--frog); pointer-events: none;
+    transform: translate(var(--x), var(--y)) translate(-50%, -50%) rotate(var(--turn, 0deg));
+    transition: transform .34s ease-in-out;
+  }
+  #frog.still { transition: none; }
+  #frog svg { width: 100%; height: 100%; overflow: visible; }
+  #frog.jump svg { animation: jump .34s ease-in-out; }
+  #frog.shake svg { animation: shake .36s; }
+  @keyframes jump { 50% { transform: scale(1.45); } }
+  @keyframes shake { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .pad, #frog { transition: none; }
+    #frog.jump svg, #frog.shake svg { animation: none; }
+  }
+  #hint {
+    position: absolute; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 5;
+    min-height: 48px; max-width: 31vw; padding: 4px 16px; border: 2px solid var(--sun); border-radius: 10px;
+    background: var(--water); color: var(--sun); font-size: 17px; line-height: 1.15;
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
+</head>
+<body>
+<main id="stage">
+  <svg id="water" aria-hidden="true">
+    <defs>
+      <pattern id="ripples" width="220" height="130" patternUnits="userSpaceOnUse">
+        <path d="M20 32q16-9 32 0t32 0M130 92q16-9 32 0t32 0" fill="none" stroke="#1d6b6d" stroke-width="4" stroke-linecap="round"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#ripples)"/>
+  </svg>
+  <div id="bar">
+    <button id="topics" type="button" hidden></button>
+    <div id="progress" role="img" hidden></div>
+  </div>
+  <section id="upper">
+    <div id="inner">
+      <div id="stars" role="img" hidden></div>
+      <h1 id="question"></h1>
+      <div id="note"></div>
+      <a id="log" href="/math-progress" target="_top" hidden>See progress</a>
+      <div id="after" hidden>
+        <button id="again" type="button"></button>
+        <button id="change" type="button">Other topics</button>
+      </div>
+    </div>
+  </section>
+  <div id="pads"></div>
+  <div id="home" class="pad still" aria-hidden="true"></div>
+  <div id="frog" class="still" aria-hidden="true">
+    <svg viewBox="0 0 100 100">
+      <g fill="none" stroke="#2c7a34" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 66 12 60 16 86M68 66 88 60 84 86M34 42 16 34 14 18M66 42 84 34 86 18"/>
+      </g>
+      <ellipse cx="50" cy="54" rx="26" ry="32" fill="#45a84c"/>
+      <ellipse cx="50" cy="62" rx="13" ry="18" fill="#6cc46a"/>
+      <circle cx="36" cy="26" r="11" fill="#45a84c"/><circle cx="64" cy="26" r="11" fill="#45a84c"/>
+      <circle cx="36" cy="24" r="7" fill="#fff"/><circle cx="64" cy="24" r="7" fill="#fff"/>
+      <circle cx="36" cy="22" r="3.6" fill="#17351b"/><circle cx="64" cy="22" r="3.6" fill="#17351b"/>
+    </svg>
+  </div>
+  <button id="hint" type="button" hidden></button>
+  <div id="say" class="sr" role="status"></div>
+</main>
+
+<!-- Rules only, no DOM: scripts/test-math.js runs this block on its own. -->
+<script id="logic">
+var FrogMath = (function () {
+  'use strict';
+  var HOPS = 10, REPEAT_AFTER = 3, CARRY_OVER = 3, MAX_MISSED = 20, GRADES = [4, 5, 6, 7, 8];
+
+  function between(rng, lo, hi) { return lo + Math.floor(rng() * (hi - lo + 1)); }
+  function shuffle(rng, list) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = between(rng, 0, i), t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    return list;
+  }
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+  function coprime(a, b) { return gcd(a, b) === 1; }
+
+  // Values are exact fractions [top, bottom], so 0.1 + 0.2 never goes wrong.
+  function reduce(v) { var g = gcd(v[0], v[1]) * (v[1] < 0 ? -1 : 1); return [v[0] / g, v[1] / g]; }
+  function minus(n) { return String(n).replace('-', '\u2212'); }
+  function show(v, decimal) {
+    var r = reduce(v);
+    return minus(decimal || r[1] === 1 ? r[0] / r[1] : r[0] + '/' + r[1]);
+  }
+  function fr(a, b) { return a + '/' + b; }
+  function bracket(n) { return n < 0 ? '(' + minus(n) + ')' : String(n); }
+  function plus(n) { return n < 0 ? ' \u2212 ' + -n : ' + ' + n; }
+  function term(k) { return (k === 1 ? '' : k) + 'x'; }
+  // "= 6/8 = 3/4", or just "= 5/8" when it is already simplest.
+  function simplest(top, bottom) {
+    var raw = fr(top, bottom), s = show([top, bottom]);
+    return raw === s ? '= ' + s : '= ' + raw + ' = ' + s;
+  }
+  function removeTerm(b) { return b > 0 ? 'Subtract ' + b + ' from both sides: ' : 'Add ' + -b + ' to both sides: '; }
+  var TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]];
+
+  // Each skill: the range of every parameter, an optional rule, and how to turn the parameters
+  // into a question. The same ranges and rule also check questions read back from storage.
+  // slips are the answers common mistakes lead to.
+  var SKILLS = {
+    multiply: { grade: 4, name: 'Multiply', icon: '\u00d7', range: [[12, 99], [3, 9]],
+      rule: function (a) { return a % 10 > 0; },
+      make: function (a, b) {
+        var ones = a % 10, tens = a - ones;
+        return { ask: a + ' \u00d7 ' + b, value: [a * b, 1],
+          slips: [a * b - b, a * b + b, a * b - 10, a * b + 10, tens * b + ones],
+          steps: [tens + ' \u00d7 ' + b + ' = ' + tens * b, ones + ' \u00d7 ' + b + ' = ' + ones * b,
+            tens * b + ' + ' + ones * b + ' = ' + a * b] };
+      } },
+    divide: { grade: 4, name: 'Divide', icon: '\u00f7', range: [[12, 129], [3, 9]],
+      rule: function (n) { return n % 10 > 0; },
+      make: function (n, b) {
+        var ones = n % 10, tens = n - ones;
+        return { ask: n * b + ' \u00f7 ' + b, value: [n, 1], slips: [n - 1, n + 1, n - 10, n + 10],
+          steps: ['Split ' + n * b + ' into ' + tens * b + ' + ' + ones * b,
+            tens * b + ' \u00f7 ' + b + ' = ' + tens + ' and ' + ones * b + ' \u00f7 ' + b + ' = ' + ones,
+            tens + ' + ' + ones + ' = ' + n] };
+      } },
+    fractions: { grade: 4, name: 'Fractions', icon: '1/2', range: [[1, 11], [1, 11], [3, 12], [0, 1]],
+      rule: function (a, b, d, take) { return a < d && b < d && (take ? a > b : a + b < d); },
+      make: function (a, b, d, take) {
+        var top = take ? a - b : a + b, sign = take ? ' \u2212 ' : ' + ';
+        return { ask: fr(a, d) + sign + fr(b, d), value: [top, d],
+          slips: [[top, 2 * d], [take ? a + b : Math.abs(a - b), d], [top + 1, d], [a * b, d]],
+          steps: ['The denominators match, so only the numerators change: ' + a + sign + b + ' = ' + top, simplest(top, d)] };
+      } },
+    equal: { grade: 4, name: 'Equal fractions', icon: '=', range: [[1, 9], [2, 10], [2, 9]],
+      rule: function (n, d) { return n < d && coprime(n, d); },
+      make: function (n, d, k) {
+        return { ask: fr(n, d) + ' = ?/' + d * k, value: [n * k, 1],
+          slips: [n + d * k - d, n * k + n, n * k - n, k, n],
+          steps: ['The denominator went from ' + d + ' to ' + d * k + ', which is \u00d7 ' + k,
+            'Do the same to the numerator: ' + n + ' \u00d7 ' + k + ' = ' + n * k] };
+      } },
+
+    decimals: { grade: 5, name: 'Decimals + \u2212', icon: '0.5', range: [[11, 99], [101, 999], [0, 1]],
+      rule: function (a, b, take) { return a % 10 > 0 && b % 10 > 0 && (!take || b > a * 10 + 10); },
+      make: function (a, b, take) {
+        var n = take ? b - a * 10 : b + a * 10, sign = take ? ' \u2212 ' : ' + ';
+        return { ask: b / 100 + sign + a / 10, value: [n, 100], decimal: true,
+          slips: [[take ? b - a : b + a, 100], [n + 10, 100], [n - 10, 100], [n + 100, 100], [n - 100, 100]],
+          steps: ['Line up the decimal points: ' + (b / 100).toFixed(2) + sign + (a / 10).toFixed(2), '= ' + n / 100] };
+      } },
+    timesdec: { grade: 5, name: 'Decimals \u00d7', icon: '.\u00d7', range: [[2, 25], [2, 12]],
+      rule: function (a, b) { return a % 10 > 0 && b % 10 > 0; },
+      make: function (a, b) {
+        var n = a * b;
+        return { ask: a / 10 + ' \u00d7 ' + b / 10, value: [n, 100], decimal: true,
+          slips: [[n, 10], [n, 1000], [a + b, 10], [n + a, 100], [n - a, 100]],
+          steps: ['Without the points: ' + a + ' \u00d7 ' + b + ' = ' + n, 'One decimal place in each number makes two in the answer',
+            '= ' + (n % 10 ? '' : (n / 100).toFixed(2) + ' = ') + n / 100] };
+      } },
+    unlike: { grade: 5, name: 'Fractions + \u2212', icon: '2/3', range: [[1, 9], [2, 10], [1, 9], [2, 10], [0, 1]],
+      rule: function (a, b, c, d, take) {
+        return a < b && c < d && b !== d && coprime(a, b) && coprime(c, d) && b * d / gcd(b, d) <= 40 && (!take || a * d > c * b);
+      },
+      make: function (a, b, c, d, take) {
+        var all = b * d / gcd(b, d), x = a * all / b, y = c * all / d, top = take ? x - y : x + y, sign = take ? ' \u2212 ' : ' + ';
+        return { ask: fr(a, b) + sign + fr(c, d), value: [top, all],
+          slips: [[take ? Math.abs(a - c) : a + c, take ? Math.abs(b - d) : b + d], [take ? Math.abs(a - c) : a + c, all], [top + 1, all], [top - 1, all]],
+          steps: ['Rewrite both with denominator ' + all + ': ' + fr(x, all) + sign + fr(y, all), simplest(top, all)] };
+      } },
+    order: { grade: 5, name: 'Order of operations', icon: '( )', range: [[2, 20], [2, 9], [2, 9], [0, 2]],
+      rule: function (a, b, c, form) { return form !== 2 || a * b > c; },
+      make: function (a, b, c, form) {
+        var left = a + ' + ' + b + ' \u00d7 ' + c, n = form === 0 ? a + b * c : form === 1 ? (a + b) * c : b * a - c;
+        if (form === 0) return { ask: left, value: [n, 1], slips: [(a + b) * c, a * b + c, n + b, n - c],
+          steps: ['Multiply before you add: ' + b + ' \u00d7 ' + c + ' = ' + b * c, a + ' + ' + b * c + ' = ' + n] };
+        if (form === 1) return { ask: '(' + a + ' + ' + b + ') \u00d7 ' + c, value: [n, 1], slips: [a + b * c, a * c + b, n + c, n - c],
+          steps: ['Brackets first: ' + a + ' + ' + b + ' = ' + (a + b), (a + b) + ' \u00d7 ' + c + ' = ' + n] };
+        return { ask: a + ' \u00d7 ' + b + ' \u2212 ' + c, value: [n, 1], slips: [a * (b - c), a * b + c, n + a, n - a],
+          steps: ['Multiply before you subtract: ' + a + ' \u00d7 ' + b + ' = ' + a * b, a * b + ' \u2212 ' + c + ' = ' + n] };
+      } },
+
+    percent: { grade: 6, name: 'Percent', icon: '%', range: [[1, 19], [1, 20]],
+      make: function (k, m) {
+        var n = k * m;
+        return { ask: 5 * k + '% of ' + 20 * m, value: [n, 1], slips: [20 * m - n, 5 * k, n + m, n - m, 2 * n],
+          steps: ['5% of ' + 20 * m + ' is ' + m, 5 * k + '% is ' + k + ' \u00d7 5%, so ' + k + ' \u00d7 ' + m + ' = ' + n] };
+      } },
+    ratios: { grade: 6, name: 'Ratios', icon: ':', range: [[2, 9], [2, 9], [2, 9]],
+      rule: function (a, b) { return coprime(a, b); },
+      make: function (a, b, k) {
+        return { ask: a + ' : ' + b + ' = ' + a * k + ' : ?', value: [b * k, 1],
+          slips: [b + a * k - a, b * k + b, b * k - b, b + k],
+          steps: [a + ' became ' + a * k + ', which is \u00d7 ' + k, 'Do the same to ' + b + ': ' + b + ' \u00d7 ' + k + ' = ' + b * k] };
+      } },
+    dividefr: { grade: 6, name: 'Divide fractions', icon: '\u00f7', range: [[1, 7], [2, 8], [1, 7], [2, 8]],
+      rule: function (a, b, c, d) { return a < b && c < d && coprime(a, b) && coprime(c, d); },
+      make: function (a, b, c, d) {
+        return { ask: fr(a, b) + ' \u00f7 ' + fr(c, d), value: [a * d, b * c], slips: [[a * c, b * d], [b * c, a * d], [a * d, b * d]],
+          steps: ['Flip the second fraction and multiply: ' + fr(a, b) + ' \u00d7 ' + fr(d, c), simplest(a * d, b * c)] };
+      } },
+    expressions: { grade: 6, name: 'Expressions', icon: 'x', range: [[2, 9], [2, 12], [1, 20], [0, 1]],
+      rule: function (a, x, b, take) { return !take || a * x > b; },
+      make: function (a, x, b, take) {
+        var n = take ? a * x - b : a * x + b, sign = take ? ' \u2212 ' : ' + ';
+        return { ask: a + 'x' + sign + b + ', when x = ' + x, value: [n, 1],
+          slips: [take ? a * x + b : a * (x + b), Number('' + a + x) + (take ? -b : b), a + x + (take ? -b : b), n + a, n - a],
+          steps: [a + 'x means ' + a + ' \u00d7 ' + x + ' = ' + a * x, a * x + sign + b + ' = ' + n] };
+      } },
+
+    integers: { grade: 7, name: 'Integers + \u2212', icon: '\u22122', negative: true, range: [[-20, 20], [-20, 20], [0, 1]],
+      rule: function (a, b, take) { return a !== 0 && b !== 0 && (a < 0 || b < 0 || (take && a < b)); },
+      make: function (a, b, take) {
+        var n = take ? a - b : a + b, move = take ? -b : b, first;
+        if (b < 0) first = take ? 'Subtracting ' + minus(b) + ' is the same as adding ' + -b : 'Adding ' + minus(b) + ' is the same as subtracting ' + -b;
+        else first = 'On a number line, start at ' + minus(a) + ' and go ' + (move > 0 ? 'right ' : 'left ') + b;
+        return { ask: minus(a) + (take ? ' \u2212 ' : ' + ') + bracket(b), value: [n, 1], slips: [-n, take ? a + b : a - b, n - 2, n + 2],
+          steps: [first, minus(a) + plus(move) + ' = ' + minus(n)] };
+      } },
+    signs: { grade: 7, name: 'Integers \u00d7 \u00f7', icon: '\u2212\u00d7', negative: true, range: [[-12, 12], [-12, 12], [0, 1]],
+      rule: function (a, b) { return Math.abs(a) > 1 && Math.abs(b) > 1 && (a < 0 || b < 0); },
+      make: function (a, b, div) {
+        var l = div ? a * b : a, n = div ? a : a * b, sign = div ? ' \u00f7 ' : ' \u00d7 ';
+        return { ask: minus(l) + sign + bracket(b), value: [n, 1], slips: div ? [-n, n - 1, n + 1, -n + 1] : [-n, n + Math.abs(a), n - Math.abs(a), a + b],
+          steps: [Math.abs(l) + sign + Math.abs(b) + ' = ' + Math.abs(n),
+            'The signs are ' + ((l < 0) === (b < 0) ? 'the same, so the answer is positive: ' : 'different, so the answer is negative: ') + minus(n)] };
+      } },
+    equations: { grade: 7, name: 'Equations', icon: 'x=', negative: true, range: [[2, 9], [-10, 12], [-20, 20]],
+      rule: function (a, x, b) { return x !== 0 && b !== 0; },
+      make: function (a, x, b) {
+        var c = a * x + b;
+        return { ask: 'Solve ' + a + 'x' + plus(b) + ' = ' + minus(c), value: [x, 1], slips: [-x, a * x, c - a, x + 1, x - 1],
+          steps: [removeTerm(b) + a + 'x = ' + minus(a * x), 'Divide both sides by ' + a + ': x = ' + minus(x)] };
+      } },
+    change: { grade: 7, name: 'Percent change', icon: '\u00b1%', range: [[2, 20], [1, 12], [0, 1]],
+      make: function (m, k, down) {
+        var base = 20 * m, by = k * m, n = down ? base - by : base + by;
+        return { ask: base + (down ? ' decreased by ' : ' increased by ') + 5 * k + '%', value: [n, 1],
+          slips: [down ? base - 5 * k : base + 5 * k, by, down ? base + by : base - by, n + m, n - m],
+          steps: [5 * k + '% of ' + base + ' is ' + by, base + (down ? ' \u2212 ' : ' + ') + by + ' = ' + n] };
+      } },
+
+    powers: { grade: 8, name: 'Exponents', icon: 'x^2', range: [[2, 9], [2, 9], [2, 9], [0, 2]],
+      rule: function (b, m, n, form) { return form === 1 ? m > n : form === 0 || (m <= 6 && n <= 6); },
+      make: function (b, m, n, form) {
+        var v = form === 0 ? m + n : form === 1 ? m - n : m * n, sign = [' + ', ' \u2212 ', ' \u00d7 '][form];
+        var l = form === 2 ? '(' + b + '^' + m + ')^' + n : b + '^' + m + (form ? ' \u00f7 ' : ' \u00d7 ') + b + '^' + n;
+        return { ask: l + ' = ' + b + '^?', value: [v, 1], slips: [m + n, m * n, Math.abs(m - n), v + 1, v - 1],
+          steps: [['Same base multiplied: add the exponents', 'Same base divided: subtract the exponents', 'A power of a power: multiply the exponents'][form],
+            m + sign + n + ' = ' + v] };
+      } },
+    slope: { grade: 8, name: 'Slope', icon: '\u2197', negative: true, range: [[-5, 5], [-6, 6], [1, 6], [-9, 9]],
+      rule: function (x, y, dx, dy) { return dy !== 0; },
+      make: function (x, y, dx, dy) {
+        return { ask: 'Slope through (' + minus(x) + ', ' + minus(y) + ') and (' + minus(x + dx) + ', ' + minus(y + dy) + ')', value: [dy, dx],
+          slips: [[dx, dy], [-dy, dx], [-dx, dy], [dy + 1, dx]],
+          steps: ['Change in y: ' + minus(y + dy) + ' \u2212 ' + bracket(y) + ' = ' + minus(dy),
+            'Change in x: ' + minus(x + dx) + ' \u2212 ' + bracket(x) + ' = ' + dx,
+            'Slope = ' + minus(dy) + ' \u00f7 ' + dx + ' = ' + show([dy, dx])] };
+      } },
+    triangle: { grade: 8, name: 'Pythagoras', icon: '\u25b3', range: [[0, 3], [1, 4], [0, 2]],
+      make: function (i, k, form) {
+        var a = TRIPLES[i][0] * k, b = TRIPLES[i][1] * k, c = TRIPLES[i][2] * k, t;
+        if (form === 0) return { ask: 'Right triangle with legs ' + a + ' and ' + b + '. Hypotenuse?', value: [c, 1], slips: [a + b, c + 1, c - 1, b - a],
+          steps: ['Legs squared add up to the hypotenuse squared: ' + a + '^2 + ' + b + '^2 = ' + c * c, 'Hypotenuse = \u221a' + c * c + ' = ' + c] };
+        if (form === 2) { t = a; a = b; b = t; }
+        return { ask: 'Right triangle with hypotenuse ' + c + ', one leg ' + a + '. Other leg?', value: [b, 1], slips: [c - a, c + a, b + 1, b - 1],
+          steps: ['Hypotenuse squared minus the leg squared: ' + c + '^2 \u2212 ' + a + '^2 = ' + b * b, 'Other leg = \u221a' + b * b + ' = ' + b] };
+      } },
+    bothsides: { grade: 8, name: 'x on both sides', icon: 'x=x', negative: true, range: [[3, 9], [1, 7], [-9, 9], [-12, 12]],
+      rule: function (a, c, x, b) { return a > c + 1 && x !== 0 && b !== 0 && (a - c) * x + b !== 0; },
+      make: function (a, c, x, b) {
+        var k = a - c, d = k * x + b;
+        return { ask: 'Solve ' + a + 'x' + plus(b) + ' = ' + term(c) + plus(d), value: [x, 1], slips: [-x, k * x, x + 1, x - 1],
+          steps: ['Subtract ' + term(c) + ' from both sides: ' + k + 'x' + plus(b) + ' = ' + minus(d),
+            removeTerm(b) + k + 'x = ' + minus(k * x), 'Divide both sides by ' + k + ': x = ' + minus(x)] };
+      } }
+  };
+
+  // First hint: how to think about it, never the working itself. Same parameters as the skill.
+  var TIPS = {
+    multiply: function (a, b) { return 'Split ' + a + ' into tens and ones. Multiply each part by ' + b + ', then add.'; },
+    divide: function (n, b) { return 'Think backwards: ' + b + ' times what number makes ' + n * b + '?'; },
+    fractions: function () { return 'The denominators are the same, so the denominator stays. Only the numerators change.'; },
+    equal: function (n, d, k) { return 'What was ' + d + ' multiplied by to get ' + d * k + '? Do the same to the numerator.'; },
+    decimals: function () { return 'Line up the decimal points. Add a zero so both numbers have two decimal places.'; },
+    timesdec: function () { return 'Multiply as if there were no decimal points. Then count the decimal places in both numbers.'; },
+    unlike: function (a, b, c, d) { return 'Make the denominators the same first. Which number do ' + b + ' and ' + d + ' both divide into?'; },
+    order: function (a, b, c, form) {
+      return ['Multiply before you add, even when the adding is written first.', 'Work out the part inside the ( ) first.',
+        'Multiply before you subtract.'][form];
+    },
+    percent: function (k) { return 'Divide by 10 to find 10%. Half of that is 5%. Use those to build ' + 5 * k + '%.'; },
+    ratios: function (a, b, k) { return 'What was ' + a + ' multiplied by to get ' + a * k + '? Do the same to ' + b + '.'; },
+    dividefr: function () { return 'Dividing by a fraction is the same as multiplying by that fraction upside down.'; },
+    expressions: function (a) { return a + 'x means ' + a + ' times x. Put the number in place of x and multiply first.'; },
+    integers: function (a, b, take) {
+      if (b < 0) return take ? 'Picture a number line. Subtracting a negative moves right.' : 'Picture a number line. Adding a negative moves left.';
+      return 'Picture a number line. ' + (take ? 'Subtracting a positive moves left.' : 'Adding a positive moves right.');
+    },
+    signs: function () { return 'Ignore the signs and find the number first. Same signs make a positive, different signs make a negative.'; },
+    equations: function (a, x, b) { return 'Get x alone. Undo the ' + plus(b).trim() + ' first, then undo the \u00d7 ' + a + '.'; },
+    change: function (m, k, down) { return 'Find ' + 5 * k + '% of ' + 20 * m + ' first. Then ' + (down ? 'take it away.' : 'add it on.'); },
+    powers: function (b, m, n, form) {
+      return ['Try a small one: 2^2 \u00d7 2^3 is (2 \u00d7 2) \u00d7 (2 \u00d7 2 \u00d7 2). How many 2s are multiplied?',
+        'Try a small one: in 2^5 \u00f7 2^2, two of the 2s cancel out. How many are left?',
+        'Try a small one: (2^2)^3 is 2^2 \u00d7 2^2 \u00d7 2^2. How many 2s are multiplied?'][form];
+    },
+    slope: function () { return 'Slope is the change in y divided by the change in x. Subtract the points in the same order both times.'; },
+    triangle: function (i, k, form) {
+      return form === 0 ? 'Square both legs, add them, then take the square root.'
+        : 'Square both sides you know, subtract the smaller from the larger, then take the square root.';
+    },
+    bothsides: function (a, c) { return 'Get every x onto one side first. What happens if you subtract ' + term(c) + ' from both sides?'; }
+  };
+  function tipFor(q) { return TIPS[q.id].apply(null, q.p); }
+
+  function skillsOf(grade) { return Object.keys(SKILLS).filter(function (id) { return SKILLS[id].grade === grade; }); }
+  function topicKey(grade, topic) { return topic === 'mix' ? 'mix' + grade : topic; }
+
+  function fitsSkill(q) {
+    if (!q || typeof q !== 'object' || !Object.prototype.hasOwnProperty.call(SKILLS, q.id) || !Array.isArray(q.p)) return false;
+    var s = SKILLS[q.id];
+    return q.p.length === s.range.length && s.range.every(function (r, i) {
+      return Number.isInteger(q.p[i]) && q.p[i] >= r[0] && q.p[i] <= r[1];
+    }) && (!s.rule || s.rule.apply(null, q.p));
+  }
+  function makeQuestion(id, rng) {
+    var q;
+    do {
+      q = { id: id, p: SKILLS[id].range.map(function (r) { return between(rng, r[0], r[1]); }) };
+    } while (!fitsSkill(q));
+    return q;
+  }
+  function build(q) {
+    var b = SKILLS[q.id].make.apply(null, q.p);
+    b.answer = show(b.value, b.decimal);
+    return b;
+  }
+  function keyOf(q) { return q.id + ':' + q.p.join(','); }
+
+  function choicesFor(q, rng) {
+    var b = build(q), signed = SKILLS[q.id].negative, unit = b.decimal ? b.value : reduce(b.value), n = unit[0], d = unit[1], step;
+    function size(v) { return v[0] / v[1]; }
+    function smaller(v) { return size(v) < size(b.value); }
+    var out = [b.value], pool = shuffle(rng, b.slips.map(function (v) { return Array.isArray(v) ? v : [v, 1]; }));
+    function take(v, limit) {
+      if (out.length >= limit || !v[1] || (!signed && size(v) <= 0)) return;
+      if (out.every(function (o) { return o[0] * v[1] !== v[0] * o[1]; })) out.push(v);
+    }
+    // Decide first how many choices are smaller, or the answer would nearly always be a middle number.
+    var below = 1 + between(rng, 0, 3);
+    pool.forEach(function (v) { if (smaller(v)) take(v, below); });
+    for (step = 1; step < 9 && out.length < below; step++) take([n - step, d], below);
+    pool.forEach(function (v) { if (!smaller(v)) take(v, 4); });
+    for (step = 1; out.length < 4; step++) take([n + step, d], 4);
+    return shuffle(rng, out).map(function (v) { return show(v, b.decimal); });
+  }
+
+  function newRound(grade, topic, missed, rng) {
+    var ids = topic === 'mix' ? skillsOf(grade) : [topic], used = {};
+    var questions = shuffle(rng, missed.slice()).slice(0, CARRY_OVER);
+    questions.forEach(function (q) { used[keyOf(q)] = true; });
+    while (questions.length < HOPS) {
+      var q = makeQuestion(ids[between(rng, 0, ids.length - 1)], rng);
+      if (!used[keyOf(q)]) { used[keyOf(q)] = true; questions.push(q); }
+    }
+    return { grade: grade, topic: topic, questions: shuffle(rng, questions), index: 0, slipped: false, hints: 0, helps: 0,
+      firstTry: 0, results: [], missed: missed.slice() };
+  }
+  function current(r) { return r.questions[r.index]; }
+  // The question no longer counts as first try, and is asked again later.
+  function slip(r, q) {
+    if (r.slipped) return;
+    r.slipped = true;
+    r.missed = r.missed.filter(function (m) { return keyOf(m) !== keyOf(q); }).concat([q]).slice(-MAX_MISSED);
+    if (r.index + REPEAT_AFTER < HOPS) r.questions[r.index + REPEAT_AFTER] = q;
+  }
+  // The tip is free. Asking again adds the first worked step, which counts as a slip.
+  function hint(r) {
+    var q = current(r);
+    if (!q) return [];
+    if (r.hints < 2) { r.hints++; r.helps++; }
+    if (r.hints === 1) return [tipFor(q)];
+    slip(r, q);
+    return [tipFor(q), build(q).steps[0]];
+  }
+  function hop(r, choice) {
+    var q = current(r);
+    if (!q) return { correct: false, done: true };
+    var key = keyOf(q);
+    function others(m) { return keyOf(m) !== key; }
+    if (choice !== build(q).answer) {
+      slip(r, q);
+      return { correct: false, done: false };
+    }
+    if (!r.slipped) { r.firstTry++; r.missed = r.missed.filter(others); }
+    r.results.push(!r.slipped);
+    r.slipped = false;
+    r.hints = 0;
+    r.index++;
+    return { correct: true, done: r.index === HOPS };
+  }
+  // What the progress log keeps about a round so far.
+  function record(r) {
+    return { grade: r.grade, topic: r.topic, results: r.results.slice(), hints: r.helps,
+      missed: r.missed.map(function (q) { return { id: q.id, p: q.p, ask: build(q).ask }; }) };
+  }
+  function starsFor(firstTry) { return firstTry >= 9 ? 3 : firstTry >= 6 ? 2 : 1; }
+
+  // Browser storage can hold anything, so every field is checked before use.
+  function readSave(raw) {
+    var data = null, save = { grade: 4, stars: {}, missed: {} };
+    try { data = JSON.parse(raw); } catch (e) { /* damaged save: start fresh */ }
+    data = data || {};
+    var stars = data.stars || {}, missed = data.missed || {};
+    if (GRADES.indexOf(data.grade) >= 0) save.grade = data.grade;
+    GRADES.forEach(function (g) {
+      skillsOf(g).concat('mix').forEach(function (topic) {
+        var key = topicKey(g, topic), seen = {}, n = stars[key];
+        save.stars[key] = Number.isInteger(n) && n >= 0 && n <= 3 ? n : 0;
+        save.missed[key] = (Array.isArray(missed[key]) ? missed[key] : []).filter(function (q) {
+          if (!fitsSkill(q) || seen[keyOf(q)] || (topic === 'mix' ? SKILLS[q.id].grade !== g : q.id !== topic)) return false;
+          return (seen[keyOf(q)] = true);
+        }).slice(-MAX_MISSED).map(function (q) { return { id: q.id, p: q.p }; });
+      });
+    });
+    return save;
+  }
+
+  return { HOPS: HOPS, GRADES: GRADES, SKILLS: SKILLS, skillsOf: skillsOf, topicKey: topicKey, makeQuestion: makeQuestion,
+    build: build, keyOf: keyOf, choicesFor: choicesFor, newRound: newRound, current: current, hop: hop, hint: hint, tipFor: tipFor, record: record,
+    starsFor: starsFor, readSave: readSave };
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var M = FrogMath, KEY = 'frog-math-v1', MOVE = 340, grade = 4;
+  var LEAF = '<svg viewBox="0 0 100 100" aria-hidden="true"><path class="leaf" d="M50 27 62 5A47 47 0 1 1 38 5Z" ' +
+    'fill="#9fd35f" stroke="#6fa63c" stroke-width="3" stroke-linejoin="round"/></svg>';
+
+  function $(id) { return document.getElementById(id); }
+  var stage = $('stage'), upper = $('upper'), padsBox = $('pads'), home = $('home'), frog = $('frog');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var pads = [], round = null, busy = false, spot = {}, save;
+  var player = null, players = [], queue = {}, sending = null, goBack = null;
+
+  function recall(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function keep(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode: play on without saving */ } }
+  function parse(text, kind) {
+    try { var v = JSON.parse(text); return v && Array.isArray(v) === Array.isArray(kind) && typeof v === 'object' ? v : kind; } catch (e) { return kind; }
+  }
+  function saveKey() { return player ? KEY + ':' + player.id : KEY; }
+  function store() { keep(saveKey(), JSON.stringify(save)); }
+
+  function api(method, query, body) {
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 5000);
+    return fetch('/api/math/players' + query, { method: method, cache: 'no-store', signal: stop.signal,
+      headers: body ? { 'Content-Type': 'application/json' } : {}, body: body && JSON.stringify(body) }).then(function (r) {
+      if (r.ok) return r.json();
+      var e = new Error('HTTP ' + r.status); e.status = r.status; throw e;
+    }).finally(function () { clearTimeout(timer); });
+  }
+  // Rounds wait in a queue until the server has them, so a lost connection loses nothing.
+  function log() {
+    if (!player) return;
+    queue[round.id] = Object.assign({ player: player.id, id: round.id, at: round.at }, M.record(round));
+    keep(KEY + ':queue', JSON.stringify(queue));
+    flush();
+  }
+  function flush() {
+    function next() {
+      var id = Object.keys(queue)[0], item = queue[id];
+      if (!id) return true;
+      return api('POST', '', item).catch(function (e) {
+        if (e.status !== 400) throw e;
+        console.error('Round refused by the server', e);        // it would be refused every time: do not block the rest
+      }).then(function () {
+        if (queue[id] === item) { delete queue[id]; keep(KEY + ':queue', JSON.stringify(queue)); }
+        return next();
+      });
+    }
+    if (!sending) {
+      sending = Promise.resolve().then(next).catch(function (e) { console.warn('Progress not sent yet', e); return false; })
+        .finally(function () { sending = null; });
+    }
+    return sending;
+  }
+  function loadPlayer(p) {
+    player = p;
+    save = M.readSave(recall(saveKey()));
+    return flush().then(function (sent) {
+      if (!sent) return;                                        // this device is ahead of the server
+      return api('GET', '?id=' + encodeURIComponent(p.id)).then(function (state) {
+        save = M.readSave(JSON.stringify(state)); store();
+      });
+    }).catch(function (e) { console.warn('Using the progress kept on this device', e); });
+  }
+
+  function place(el, x, y) { el.style.setProperty('--x', x + 'px'); el.style.setProperty('--y', y + 'px'); }
+  function layout() {
+    var w = stage.clientWidth, h = stage.clientHeight, n = Math.max(4, pads.length), lane = Math.min(w, 1100) / n;
+    var under = pads.some(function (p) { return p.querySelector('small'); }) ? 44 : 10;
+    var size = Math.min(lane * 0.9, h * 0.25, 190), homeSize = Math.min(w * 0.3, h * 0.2, 170);
+    spot = { x: w / 2, y: h - homeSize * 0.52 - 4, row: h - homeSize - size / 2 - under - 4 };
+    stage.style.setProperty('--size', size + 'px');
+    stage.style.setProperty('--lane', lane - 2 + 'px');
+    stage.style.setProperty('--frog', homeSize * 0.72 + 'px');
+    home.style.setProperty('--size', homeSize + 'px');
+    pads.forEach(function (p, i) { place(p, w / 2 + (i - (pads.length - 1) / 2) * lane, spot.row); });
+    place(home, spot.x, spot.y); place(frog, spot.x, spot.y);
+    upper.style.height = (pads.length ? spot.row - size / 2 : h - homeSize) - 52 - 6 + 'px';
+    fit();
+  }
+  // Largest text that leaves the lily pads clear.
+  function fit() {
+    var inner = $('inner'), room = upper.clientHeight, wide = upper.clientWidth - 32;
+    var size = Math.min(100, stage.clientHeight * 0.14, stage.clientWidth * 0.13);
+    do { inner.style.fontSize = size + 'px'; size -= 2; }
+    while (size >= 16 && (inner.offsetHeight > room || inner.scrollWidth > wide));
+  }
+
+  // Shows 3/4 as a stacked fraction and 2^5 as a power.
+  function write(el, text) {
+    el.textContent = '';
+    text.split(/((?:\d+|\?)\/\d+|\^(?:\d+|\?))/).forEach(function (part) {
+      if (part[0] === '^') { var s = document.createElement('sup'); s.textContent = part.slice(1); el.appendChild(s); return; }
+      if (!/^(\d+|\?)\/\d+$/.test(part)) { el.appendChild(document.createTextNode(part)); return; }
+      var f = document.createElement('span'); f.className = 'frac';
+      part.split('/').forEach(function (n) { var e = document.createElement('span'); e.textContent = n; f.appendChild(e); });
+      el.appendChild(f);
+    });
+  }
+  function spoken(text) { return text.replace(/(\d+|\?)\/(\d+)/g, '$1 over $2').replace(/\^(\d+|\?)/g, ' to the power $1').replace(/\?/g, 'what'); }
+
+  function showPads(items, onPick) {
+    padsBox.textContent = '';
+    pads = items.map(function (item) {
+      var b = document.createElement('button'), t = document.createElement('b');
+      b.type = 'button';
+      b.className = 'pad still gone' + (item.hint ? ' hint' : '') + (item.text.length > 4 && item.text.indexOf('/') < 0 ? ' long' : '');
+      b.innerHTML = LEAF;
+      write(t, item.text); b.appendChild(t);
+      if (item.label) { var s = document.createElement('small'); s.textContent = item.label; b.appendChild(s); }
+      b.setAttribute('aria-label', item.say || spoken(item.text));
+      b.onclick = function () { if (!busy && !b.disabled) onPick(item, b); };
+      padsBox.appendChild(b);
+      return b;
+    });
+    layout();
+    void padsBox.offsetWidth;                                   // start the fade-in from the hidden state
+    pads.forEach(function (p) { p.classList.remove('still', 'gone'); });
+  }
+
+  // Timers, not transitionend: that event never fires in a hidden tab.
+  function jumpTo(pad, then) {
+    var x = parseFloat(pad.style.getPropertyValue('--x')), y = spot.row, wait = calm.matches ? 0 : MOVE;
+    var hadFocus = document.activeElement === pad;
+    busy = true;
+    frog.classList.remove('still', 'shake'); frog.classList.add('jump');
+    frog.style.setProperty('--turn', Math.atan2(x - spot.x, spot.y - y) * 180 / Math.PI + 'deg');
+    place(frog, x, y);
+    setTimeout(function () {
+      frog.classList.remove('jump');
+      frog.style.setProperty('--turn', '0deg');
+      pads.forEach(function (p) { if (p !== pad) p.classList.add('gone'); });
+      home.classList.remove('still'); home.classList.add('gone');
+      place(pad, spot.x, spot.y); place(frog, spot.x, spot.y);  // the pond slides back under the frog
+      setTimeout(function () {
+        home.classList.add('still'); home.classList.remove('gone');
+        frog.classList.add('still');
+        busy = false;
+        then();
+        if (hadFocus) (pads[0] || $('again')).focus();
+      }, wait);
+    }, wait);
+  }
+
+  function heading(text) { write($('question'), text); $('question').setAttribute('aria-label', spoken(text)); }
+  function notes(lines) {
+    $('note').textContent = '';
+    addNotes(lines);
+  }
+  function addNotes(lines) {
+    lines.forEach(function (line) { var p = document.createElement('p'); write(p, line); $('note').appendChild(p); });
+  }
+  function clearExtras(back, go) {
+    goBack = go;
+    ['log', 'stars', 'after', 'progress', 'hint'].forEach(function (id) { $(id).hidden = true; });
+    $('topics').hidden = !back; $('topics').textContent = back || '';
+    notes([]);
+  }
+  function say(text) { $('say').textContent = text; }
+
+  function playerScreen() {
+    player = null; round = null; clearExtras('');
+    $('log').hidden = false;
+    heading('Who is playing?');
+    say('Who is playing?');
+    var last = recall(KEY + ':last');
+    showPads(players.map(function (p) {
+      return { player: p, text: p.name[0], label: p.name, say: p.name, hint: p.id === last };
+    }).concat({ text: '?', label: 'Guest', say: 'Guest, progress is not logged' }), function (item, pad) {
+      var ready = item.player && loadPlayer(item.player), keyboard = document.activeElement === pad;
+      jumpTo(pad, function () {
+        if (!item.player) { save = M.readSave(recall(KEY)); gradeScreen(); return; }
+        keep(KEY + ':last', player.id);
+        busy = true;
+        ready.then(function () {
+          busy = false;
+          grade = player.grade;
+          skillScreen();
+          if (keyboard) pads[0].focus();
+        });
+      });
+    });
+  }
+  function gradeScreen() {
+    round = null; clearExtras(players.length ? 'Players' : '', playerScreen);
+    heading(player ? 'Pick a grade' : 'What grade are you in?');
+    showPads(M.GRADES.map(function (g) {
+      return { id: g, text: String(g), say: 'Grade ' + g, hint: g === (player ? player.grade : save.grade) };
+    }), function (item, pad) { jumpTo(pad, function () { grade = item.id; save.grade = grade; store(); skillScreen(); }); });
+  }
+  function skillScreen() {
+    round = null; clearExtras('Grades', gradeScreen);
+    var title = player ? player.name + ', pick a grade ' + grade + ' topic' : 'Grade ' + grade + ': pick a topic';
+    heading(title);
+    say(title);
+    var items = M.skillsOf(grade).map(function (id) { return { id: id, text: M.SKILLS[id].icon, label: M.SKILLS[id].name }; });
+    items.push({ id: 'mix', text: 'Mix', label: 'All four' });
+    items.forEach(function (item) {                             // three stars turn a topic gold
+      item.hint = save.stars[M.topicKey(grade, item.id)] === 3;
+      item.say = item.label + (item.hint ? ', three stars' : '');
+    });
+    showPads(items, function (item, pad) { jumpTo(pad, function () { startRound(item.id); }); });
+  }
+  function startRound(topic) {
+    round = M.newRound(grade, topic, save.missed[M.topicKey(grade, topic)], Math.random);
+    round.at = Date.now();
+    round.id = round.at.toString(36) + Math.random().toString(36).slice(2, 12);
+    ask();
+  }
+
+  function progress() {
+    var box = $('progress'); box.textContent = ''; box.hidden = false;
+    for (var i = 0; i < M.HOPS; i++) {
+      var dot = document.createElement('i');
+      if (i < round.results.length) dot.className = round.results[i] ? 'first' : 'later';
+      box.appendChild(dot);
+    }
+    box.setAttribute('aria-label', round.results.length + ' of ' + M.HOPS + ' hops done');
+  }
+  function ask() {
+    var q = M.current(round), b = M.build(q);
+    clearExtras('Topics', skillScreen); progress();
+    $('hint').textContent = 'Hint'; $('hint').hidden = false;
+    heading(b.ask);
+    say(spoken(b.ask));
+    showPads(M.choicesFor(q, Math.random).map(function (v) { return { text: v }; }), choose);
+  }
+  function choose(item, pad) {
+    var q = M.current(round), b = M.build(q), result = M.hop(round, item.text), key = M.topicKey(grade, round.topic);
+    save.missed[key] = round.missed;
+    if (result.done) save.stars[key] = Math.max(save.stars[key], M.starsFor(round.firstTry));
+    store();
+    if (!result.correct) return wrong(b, item, pad);
+    log();
+    say('Yes, ' + spoken(item.text));
+    progress();
+    jumpTo(pad, result.done ? finish : ask);
+  }
+  function help() {
+    if (busy || !round || $('hint').hidden) return;
+    var lines = M.hint(round), focused = document.activeElement === $('hint');
+    save.missed[M.topicKey(grade, round.topic)] = round.missed; store();
+    notes(lines);
+    fit();
+    say(spoken(lines[lines.length - 1]));
+    $('hint').textContent = 'Show a step';
+    $('hint').hidden = round.hints === 2;
+    if (focused && round.hints === 2) pads[0].focus();
+  }
+  function wrong(b, item, pad) {
+    var focused = document.activeElement === pad;
+    pad.classList.add('sunk'); pad.disabled = true;
+    frog.classList.remove('shake'); void frog.offsetWidth; frog.classList.add('shake');
+    $('hint').hidden = true;                                    // the full working is on screen now
+    notes(b.steps);
+    fit();
+    say('Not ' + spoken(item.text) + '. ' + b.steps.map(spoken).join('. '));
+    if (focused) pads.filter(function (p) { return !p.disabled; })[0].focus();
+  }
+
+  function finish() {
+    var score = round.firstTry, stars = M.starsFor(score), topic = round.topic;
+    var text = score + ' of ' + M.HOPS + ' right on the first hop.';
+    if (round.missed.length) text += ' The ones you missed will come back next time.';
+    padsBox.textContent = ''; pads = [];
+    clearExtras('Topics', skillScreen);
+    progress();
+    $('stars').innerHTML = '★★★'.slice(0, stars) + '<span>' + '★★★'.slice(stars) + '</span>';
+    $('stars').setAttribute('aria-label', stars + ' of 3 stars'); $('stars').hidden = false;
+    heading('You crossed the pond!');
+    notes([text]);
+    $('again').textContent = 'Play again';
+    $('again').onclick = function () { startRound(topic); };
+    $('after').hidden = false;
+    say('You crossed the pond! ' + text);
+    layout();
+    var mine = round;
+    if (player) flush().then(function (sent) {
+      if (sent || round !== mine || $('after').hidden) return;
+      addNotes(['This round is kept on this device and will be logged when the connection is back.']);
+      fit();
+    });
+  }
+
+  $('hint').onclick = help;
+  $('change').onclick = skillScreen;
+  $('topics').onclick = function () { if (!busy && goBack) goBack(); };
+  addEventListener('keydown', function (ev) {
+    if (ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var pad = /^[1-9]$/.test(ev.key) && pads[ev.key - 1];
+    if (pad) { ev.preventDefault(); pad.click(); }
+    if (ev.key === 'h' || ev.key === 'H') help();
+  });
+  addEventListener('resize', function () { if (!busy) layout(); });
+
+  addEventListener('online', flush);
+
+  home.innerHTML = LEAF;
+  queue = parse(recall(KEY + ':queue'), {});
+  save = M.readSave(recall(KEY));
+  heading('Frog Hop Math');
+  layout();
+  api('GET', '').then(function (data) {
+    players = data.players;
+    keep(KEY + ':players', JSON.stringify(players));
+  }).catch(function (e) {
+    console.warn('Players not loaded', e);
+    players = parse(recall(KEY + ':players'), []);
+  }).then(function () { if (players.length) playerScreen(); else gradeScreen(); });
+})();
+</script>
+</body>
+</html>
