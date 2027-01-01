@@ -518,7 +518,7 @@ var FrogMath = (function () {
   var stage = $('stage'), upper = $('upper'), padsBox = $('pads'), home = $('home'), frog = $('frog');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var pads = [], round = null, busy = false, spot = {}, save;
-  var player = null, players = [], queue = {}, sending = null, goBack = null;
+  var player = null, players = [], queue = {}, sending = null, goBack = null, familyLink = '';
 
   function recall(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function keep(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode: play on without saving */ } }
@@ -693,6 +693,7 @@ var FrogMath = (function () {
   function gradeScreen() {
     round = null; clearExtras(players.length ? 'Players' : '', playerScreen);
     heading(player ? 'Pick a grade' : 'What grade are you in?');
+    if (familyLink && !player) { $('log').href = familyLink; $('log').textContent = 'Open your own profile'; $('log').hidden = false; }
     showPads(M.GRADES.map(function (g) {
       return { id: g, text: String(g), say: 'Grade ' + g, hint: g === (player ? player.grade : save.grade) };
     }), function (item, pad) { jumpTo(pad, function () { grade = item.id; save.grade = grade; store(); skillScreen(); }); });
@@ -804,18 +805,42 @@ var FrogMath = (function () {
 
   addEventListener('online', flush);
 
+  // A family link ends in #family=<key>. The server swaps the key for a cookie that scripts cannot read.
+  function unlock() {
+    var where = window, key;
+    try { if (parent.location.hash) where = parent; } catch (e) { /* framed by another site */ }
+    key = /^#family=([a-z0-9]+)$/.exec(where.location.hash);
+    if (!key) return Promise.resolve('');
+    return api('POST', '', { unlock: key[1] }).then(function () { return ''; }, function (e) {
+      return e.status === 401 ? 'That family link does not work any more. Ask for a new one.'
+        : 'The family profiles could not be opened. Check the connection, then reload the page.';
+    }).then(function (problem) {
+      if (!problem) where.history.replaceState(where.history.state, '', where.location.pathname);
+      return problem;
+    });
+  }
+
+  // Opening the link in a tab that already shows the game only changes the hash.
+  try { parent.addEventListener('hashchange', function () { if (/^#family=/.test(parent.location.hash)) parent.location.reload(); }); } catch (e) { /* framed by another site */ }
+
   home.innerHTML = LEAF;
   queue = parse(recall(KEY + ':queue'), {});
   save = M.readSave(recall(KEY));
   heading('Frog Hop Math');
   layout();
-  api('GET', '').then(function (data) {
-    players = data.players;
-    keep(KEY + ':players', JSON.stringify(players));
-  }).catch(function (e) {
-    console.warn('Players not loaded', e);
-    players = parse(recall(KEY + ':players'), []);
-  }).then(function () { if (players.length) playerScreen(); else gradeScreen(); });
+  unlock().then(function (problem) {
+    return api('GET', '').then(function (data) {
+      players = data.players;
+      familyLink = data.familyLink || '';
+      keep(KEY + ':players', JSON.stringify(players));
+    }).catch(function (e) {
+      console.warn('Players not loaded', e);
+      players = parse(recall(KEY + ':players'), []);
+    }).then(function () {
+      if (players.length) playerScreen(); else gradeScreen();
+      if (problem) { notes([problem]); fit(); }
+    });
+  });
 })();
 </script>
 </body>
