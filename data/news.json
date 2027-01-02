@@ -1,26 +1,26 @@
 {
-  "summary": "llama.cpp v1.3.0 shipped on Dec 31 with new model support and persistent prompt caching, while Xing4.1-Flash and LLaDA 3.0 Air Preview arrived as open-weight MoE releases on Dec 30. The new models are self-host oriented rather than small consumer-local downloads, so llama.cpp is the most immediately useful local-runtime update.",
+  "summary": "llama.cpp shipped build b13893 on 1 January 2027, while AtomicChat released a 9B agent-focused GGUF and Agnes-AI released the 198B Agnes-3.1-Pro multimodal MoE. The common thread is local inference getting more capable: better Jinja templating in llama.cpp, a consumer-friendly 9B agent model, and a 1M-context MoE for larger rigs.",
   "details": [
     {
-      "title": "llama.cpp v1.3.0 adds Aion, NemoChonk, GLM-5.4 and persistent prompt caching",
-      "date": "2026-12-31",
-      "description": "llama.cpp v1.3.0 adds support for Aion Instruct, Quark, Mistral NemoChonk Nano/Flash, GLM-5.4, MiniCPM-o 5.5, Granite Docling V2 and Muse Glimmer 1.5, plus disk-backed MoE caching, BF16 activations, sparse-KV offload and persistent server prompt caching with ggml v1.4.0.",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
-      "source": "GitHub"
+      "title": "llama.cpp b13893: Jinja default_value unification and broad NPU/GPU builds",
+      "date": "2027-01-01",
+      "description": "llama.cpp b13893 unifies the Jinja string default filter with default_value, adding keyword arguments and undefined fallbacks with argument validation. Builds cover macOS, Linux, Android, Windows and openEuler, including Snapdragon CPU/Adreno GPU/Hexagon NPU variants.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13893",
+      "source": "llama.cpp (GitHub)"
     },
     {
-      "title": "Xing4.1-Flash released as a 285B-total, 17B-active open-weight MoE",
-      "date": "2026-12-30",
-      "description": "China Telecom's Xing4.1-Flash is a sparse MoE with 285B total and 17B active parameters and a native 1M-token context, released under Apache 2.0 for vLLM, SGLang and vLLM-Ascend. It targets agentic coding and long-horizon agent tasks, so it is a server self-host release rather than a small local download.",
-      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "source": "Hugging Face"
+      "title": "Ajax-9B-GGUF: agent-focused Qwen 3.5 9B in GGUF form",
+      "date": "2027-01-01",
+      "description": "AtomicChat released Ajax-9B-GGUF, a GGUF version of an agent-focused Qwen 3.5 9B fine-tune with adapter integration. Local Model Watch rates it at 24GB+ VRAM and tested its answers, making it a compact candidate for local agent work.",
+      "url": "https://localmodelwatch.tsuchitsuchi.com/en/2027/01/01/atomicchat-ajax-9b-gguf-overview/",
+      "source": "Local Model Watch"
     },
     {
-      "title": "LLaDA 3.0 Air Preview released as a 124B-total, 5.5B-active MoE",
-      "date": "2026-12-30",
-      "description": "InclusionAI's LLaDA 3.0 Air Preview is a vision-language MoE based on Ling 3.2 Air with 124B total and 5.5B active parameters, a 262,144-token native context and hybrid diffusion/autoregressive decoding, released under MIT on Hugging Face.",
-      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
-      "source": "Hugging Face"
+      "title": "Agnes-3.1-Pro: 198B multimodal MoE with 1M context",
+      "date": "2027-01-01",
+      "description": "Agnes-AI released Agnes-3.1-Pro, an open-weight multimodal Mixture-of-Experts model with 198B total parameters and a 1M-token context window. Local Model Watch estimates about 443GB of memory, so this is a multi-GPU/server-tier local model, not a laptop pick.",
+      "url": "https://localmodelwatch.tsuchitsuchi.com/en/2027/01/01/agnes-31-pro-2/",
+      "source": "Local Model Watch"
     }
   ]
 }
